@@ -76,9 +76,84 @@
   ],
   "certifications": [
     {
-      "name": "Example Certificate",
-      "issuer": "Certification Authority",
-      "description": "Sample certificate description"
+      "name": "Machine Learning in Production",
+      "issuer": "DeepLearning.AI",
+      "issuedDate": "2025-06",
+      "credentialId": "K29YP1NB7ZSS"
+    },
+    {
+      "name": "Generative AI: Prompt Engineering Basics",
+      "issuer": "Coursera Instructor Network",
+      "issuedDate": "2025-06",
+      "credentialId": "SMER4C0VCTKX"
+    },
+    {
+      "name": "Generative AI with Large Language Models",
+      "issuer": "Amazon Web Services",
+      "issuedDate": "2025-04",
+      "credentialId": "CSKKHTQEQ45K"
+    },
+    {
+      "name": "Unsupervised Learning, Recommenders, Reinforcement Learning",
+      "issuer": "DeepLearning.AI",
+      "issuedDate": "2025-04",
+      "credentialId": "LUB6Z013JYRM"
+    },
+    {
+      "name": "Advanced Learning Algorithms",
+      "issuer": "DeepLearning.AI",
+      "issuedDate": "2025-03",
+      "credentialId": "R3YZZ4CCT1EN"
+    },
+    {
+      "name": "Supervised Machine Learning: Regression and Classification",
+      "issuer": "DeepLearning.AI, Stanford University",
+      "issuedDate": "2025-03",
+      "credentialId": "HLDLM905DWK3"
+    },
+    {
+      "name": "Artificial Intelligence Foundations: Machine Learning",
+      "issuer": "LinkedIn",
+      "issuedDate": "2024-01"
+    },
+    {
+      "name": "Introduction to Artificial Intelligence",
+      "issuer": "LinkedIn",
+      "issuedDate": "2023-12"
+    },
+    {
+      "name": "Professional Scrum Master I",
+      "issuer": "Scrum.org",
+      "issuedDate": "2023-03",
+      "credentialId": "933536"
+    },
+    {
+      "name": "Microsoft Certified: Azure Data Fundamentals",
+      "issuer": "Microsoft",
+      "issuedDate": "2022-03"
+    },
+    {
+      "name": "Node.js Essential Training",
+      "issuer": "LinkedIn",
+      "issuedDate": "2021-08",
+      "credentialId": "Ac-2GNkN_EyvyJZyZKaooymuZW4Y"
+    },
+    {
+      "name": "Ethereum: Building Blockchain Decentralized Apps (DApps)",
+      "issuer": "LinkedIn Learning - Course Certificate",
+      "issuedDate": "2021-07",
+      "credentialId": "AUY8IiVuLI8CDAL7EJhLEPKWXqeK"
+    },
+    {
+      "name": "Data Analysis with Python",
+      "issuer": "freeCodeCamp",
+      "issuedDate": "2021-05"
+    },
+    {
+      "name": "Blockchain A-Z: Learn How To Build Your First Blockchain",
+      "issuer": "Udemy",
+      "issuedDate": "2021-02",
+      "credentialId": "UC-6c32efa3-6599-43a2-8478-cce860a32c18"
     }
   ],
   "projects": [

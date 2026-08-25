@@ -109,8 +109,10 @@
   function normalizeCertification(c){
     const name = c.name || c.certificateName || c.title || '';
     const issuer = c.issuer || c.issuingOrganization || '';
-    const meta = issuer;
-    const desc = c.description || '';
+    const issuedDate = c.issuedDate || c.issueDate || c.startDate || '';
+    const credentialId = c.credentialId || c.credentialID || '';
+    const meta = [issuer, issuedDate].filter(Boolean).join(' · ');
+    const desc = credentialId ? `Credential ID: ${credentialId}` : (c.description || '');
     return {title: name, meta: meta, desc: desc};
   }
 
