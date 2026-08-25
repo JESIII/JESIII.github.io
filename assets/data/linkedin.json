@@ -1,11 +1,69 @@
 {
   "experience": [
     {
-      "title": "Automation Engineer Intern",
-      "companyName": "Example Co",
-      "startDate": "2020-06",
-      "endDate": "2021-08",
-      "description": "Worked on PLC/HMI programming and automation projects."
+      "title": "Software Engineer",
+      "companyName": "Thomson Reuters",
+      "startDate": "2023-05",
+      "endDate": "Present",
+      "location": "United States",
+      "summary": ".NET Developer - Backend Systems & Architecture",
+      "highlights": [
+        "Technical Leadership & Architecture: Led backend API development using .NET Core 3.1 with progressive upgrades to .NET 6 and .NET 8, ensuring scalable and maintainable architecture; architected modernization of Visual Basic and C# WPF applications into modern .NET APIs with React integration, improving system performance and maintainability",
+        "Performance Optimization: Implemented Azure Cosmos DB as secondary data store and Redis caching strategies, significantly improving system performance in multi-agent environments",
+        "Cloud & DevOps Expertise: Successfully migrated IIS Web Applications to Azure App Services with integrated Key Vault and Redis Cache solutions; designed and managed Azure DevOps Pipelines and GitHub workflows for automated deployment and testing; implemented comprehensive logging with Serilog and custom middleware for Azure Application Insights with PII protection",
+        "Advanced Development & Innovation: Designed and optimized Microsoft SQL Server databases with stored procedures and performance tuning for enterprise-scale applications; built internal scheduling applications for automated changeset tracking, Jira integration, and stakeholder reporting; leveraged Large Language Models (LLMs) to automate complex business processes including tax form organization and duplication removal, delivering significant operational efficiency gains",
+        "Core Technologies: Languages - C#, T-SQL, Python | Frameworks - .NET 6/8, SignalR, Dapper, AutoMapper | Cloud - Azure App Services, Cosmos DB, Redis Cache | Databases - SQL Server, Azure Cosmos DB | DevOps - Azure DevOps, GitHub, Application Insights | Tools - Visual Studio, SSMS | Methodologies - Agile/Scrum, Enterprise Architecture Patterns"
+      ]
+    },
+    {
+      "title": "Software Engineer",
+      "companyName": "SurePrep, part of Thomson Reuters",
+      "startDate": "2022-05",
+      "endDate": "2023-05",
+      "location": "California, United States · Hybrid",
+      "summary": ".NET Developer - Primarily Backend Development",
+      "highlights": [
+        "Developed and maintained new backend APIs using .NET Core 3.1; upgraded the API from .NET Core 3.1 to .NET 6 and then .NET 8",
+        "Worked with Microsoft SQL Server, creating, editing, and optimizing stored procedures, indexes, etc.",
+        "Used Azure DevOps, Azure Git, Azure Team Foundation Server and other tools for development; currently using GitHub, Azure DevOps Pipelines, Azure Web Apps, Azure Key Vault, Azure Redis Cache",
+        "Reverse engineered a Visual Basic and C# WPF app and API code and modernized it to a C#/.NET API that interacts with a React front end",
+        "Created an internal application that automatically runs on a schedule to gather all recent changesets and pull requests from our repos, search for matching tickets in Jira, update tickets with changeset and PR ids if necessary, and generate an Excel spreadsheet report for the team and higher-ups",
+        "Implemented feature flags, POC PDF compression; implemented logging with Serilog and created custom logging middleware for logging insensitive POST request body data; currently experimenting with OpenTelemetry and Seq to improve logging further",
+        "Migrated an IIS Web App to an Azure App Service; worked on and leveraged AI technology to reduce work significantly for end users",
+        "Languages: C#, T-SQL, Python, many other ones I rarely use. Tools: DBeaver, Visual Studio, VS Code, SQL Server Management Studio (SSMS), Postman, JMeter",
+        "Services and Frameworks: New Relic, Datadog, Application Insights, Serilog, SignalR, Redis Cache, Microsoft SQL Server, Dapper, Automapper, Feature Management, Linq, Microsoft.Frameworks.Logging, SonarQube, Jira, Team Foundation Server (TFS), .NET 4.8, .NET 6, .NET 8, WPF",
+        "Methodologies: Scrum, Agile, GitFlow"
+      ]
+    },
+    {
+      "title": "Software Developer",
+      "companyName": "IntelliTime Systems Corp.",
+      "startDate": "2021-05",
+      "endDate": "2022-05",
+      "location": "Santa Ana, California, United States",
+      "summary": "",
+      "highlights": [
+        "Designed, built, and deployed a robust desktop application using C#, Windows Presentation Foundation (WPF), ASP.NET, Microsoft SQL Server, and T-SQL. This application, dubbed \"Object Integrity Tool\" (OIT) exists to solve a problem where SQL scripts we deploy on customer servers would get modified by their developers, and then when issues arise, they would come to us, which is not an effective use of our resources. OIT allows IntelliTime to monitor all scripts in the database for tampering. It uses encryption through both MS SQL Server itself and also with AES-256 in order to prevent and detect tampering. The ASP.NET portion of the app that I built is an API that includes authentication so only allowed users can use the tool to decrypt and encrypt scripts, as well as to send the tamper detections to the dashboard in which we monitor customer servers.",
+        "Full Stack Web Development for multiple applications including: a Progressive Web App (PWA) called OnTheGo, IntelliTime.com, internal and customer \"Virtual Timecard Interface\" sites. Technologies used for web development include: React, ASP.NET, Mobiscroll, Twilio, and MS SQL Server.",
+        "Setup SMS notifications for several parts of an application using Twilio, ASP.NET, and MS SQL Server.",
+        "Current and ongoing projects include setting up SAML 2.0 SSO Authentication using Azure AD, adding features and making changes in the OnTheGo PWA, and more.",
+        "Made Shell Scripts and Python scripts to do various operations such as repetitive tasks, finding files, mass editing files, and most recently to find any vulnerabilities related to Log4J.",
+        "I do work for many applications and different areas of our systems including front and back end web development, desktop app development, SQL programming, diagnosing issues. Mainly working with a Microsoft stack and React."
+      ]
+    },
+    {
+      "title": "PLC Programmer",
+      "companyName": "INDUSTRIAL LOGIC SYSTEMS, LLC",
+      "startDate": "2020-01",
+      "endDate": "2021-01",
+      "location": "Anaheim, California, United States",
+      "summary": "",
+      "highlights": [
+        "Programmed Allen Bradley, Automation Direct, & Control By Web PLCs. Used Python, Lua, VBScript, JavaScript, HTML, & CSS for other tasks such as automation and small web apps for PLCs with Web Server functionality. Learned: Ladder Logic, PLC Programming, HMI Programming, Networking for PLCs, Lua, Cmore HMI Software, Productivity Suite, RSLogix, CLICK PLC, CODESYS on Raspberry Pi, Indusoft.",
+        "Self-taught PLC and HMI programming.",
+        "Design, programmed, and deployed PLC and HMI programs. Experience designing programs for: Acid Leach Systems, Automobile Spray Booths, Dredge Controls, and Pharmaceutical Water Systems.",
+        "Communicated with customers over the phone, email, and in person to do discovery and planning for projects. Had to travel to on-site locations to upload/download programs, make updates, backup files, and take notes on the hardware."
+      ]
     }
   ],
   "education": [

@@ -66,7 +66,13 @@
       }
 
     const html = sections.map(s=>{
-      const rows = s.items.map(it=>`<div class="li-item card bg-dark text-light border-1 mb-2"><div class="card-body text-monospace"><h5>${escapeHtml(it.title || it.role || it.name || '')}</h5><div class="muted">${escapeHtml(it.meta || '')}</div><p>${escapeHtml(it.desc || '')}</p></div></div>`).join('');
+      const rows = s.items.map(it=>{
+        const desc = it.desc ? `<p>${escapeHtml(it.desc)}</p>` : '';
+        const bullets = Array.isArray(it.highlights) && it.highlights.length
+          ? `<ul class="li-highlights">${it.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('')}</ul>`
+          : '';
+        return `<div class="li-item card bg-dark text-light border-1 mb-2"><div class="card-body text-monospace"><h5>${escapeHtml(it.title || it.role || it.name || '')}</h5><div class="muted">${escapeHtml(it.meta || '')}</div>${desc}${bullets}</div></div>`;
+      }).join('');
       return `<div class="li-section"><h4 class="text-monospace">${s.title}</h4>${rows}</div>`;
     }).join('\n');
 
@@ -86,8 +92,9 @@
     const start = (p.startDate && (p.startDate.year || p.startDate)) || p.from || '';
     const end = (p.endDate && (p.endDate.year || p.endDate)) || p.to || p.end || '';
     const desc = p.description || p.summary || p.note || '';
+    const highlights = Array.isArray(p.highlights) ? p.highlights : [];
     const meta = [company, start && `from ${start}`, end && `to ${end}`].filter(Boolean).join(' · ');
-    return {title: title, meta: meta, desc: desc};
+    return {title: title, meta: meta, desc: desc, highlights: highlights};
   }
 
   function normalizeEducation(e){
