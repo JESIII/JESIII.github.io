@@ -1,12 +1,12 @@
 /* assets/css/home-extras.css - small styles for GitHub & LinkedIn sections */
 
-#external-data .card { background-color: #111 !important; }
+#external-data .card { background-color: rgba(0, 50, 80, 0.7) !important; }
 .repo-grid { display:block; }
-.repo-list { display:flex; flex-direction:column; }
-.repo-card .card-body { padding:12px; }
+.repo-list { display:flex; flex-direction:column; gap:10px; }
+.repo-card .card-body { padding:14px; }
 .repo-meta { color: #9aa; font-size: 0.9rem; margin-top:6px; }
-.repo-desc { color: #b8b8b8; font-size:0.95rem; }
-.repo-lang { margin-right:8px; padding:2px 6px; border-radius:4px; background:rgba(255,255,255,0.03); }
+.repo-desc { color: #c8d0d2; font-size:0.95rem; }
+.repo-lang { margin-right:8px; padding:2px 6px; border-radius:4px; background:rgba(255,170,34,0.12); color: rgb(255, 170, 34); }
 .repo-stars { margin-right:8px; }
 
 /* LinkedIn rendered items */
