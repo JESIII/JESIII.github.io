@@ -303,3 +303,13 @@ pre, code {
 .etf-page .btn-group {
     margin-top: 16px;
 }
+
+/* ===== Projects gallery cards (projects-grid-cards.html) =====
+   Force every card image into a 1:1 square and crop it to fill, so all
+   thumbnails line up in a uniform grid regardless of source aspect ratio. */
+.projects-page .card-img-top {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+}
