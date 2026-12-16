@@ -126,6 +126,32 @@ body::after {
         0 0 8px rgba(255, 170, 34, 0.2);
 }
 
+/* Landing intro: left-aligned terminal profile with tight spacing above cards */
+.page.landing-page .portfolio-block.block-intro,
+.page.lanidng-page .portfolio-block.block-intro {
+    text-align: left;
+    padding-top: 24px;
+    padding-bottom: 12px;
+}
+.page.landing-page .block-intro .ascii-avatar,
+.page.lanidng-page .block-intro .ascii-avatar {
+    margin: 0 0 18px;
+}
+.page.landing-page .block-intro .about-me,
+.page.lanidng-page .block-intro .about-me {
+    max-width: none;
+    margin: 0;
+}
+.page.landing-page .block-intro p,
+.page.lanidng-page .block-intro p {
+    margin-bottom: 0;
+}
+.page.landing-page #external-data,
+.page.lanidng-page #external-data {
+    padding-top: 0;
+    padding-bottom: 24px;
+}
+
 /* ===== Headings ===== */
 h1, h2, h3, h4, h5, h6 {
     color: rgb(255, 170, 34);
