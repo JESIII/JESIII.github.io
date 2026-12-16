@@ -204,19 +204,39 @@ body {
 }
 
 /* ---------- 3. Navigation & footer ---------- */
-.navbar {
+/* Thin application menu bar: Home / Projects / LinkedIn */
+.terminal-menubar {
     position: relative;
     z-index: 10000;
-    background-color: rgba(var(--panel-rgb), 0.95) !important;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 34px;
+    padding: 0 12px;
+    background-color: rgb(var(--titlebar-rgb));
     border-bottom: 1px solid rgb(var(--border-rgb));
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
 }
 
-.nav-link.active-page {
-    font-weight: 700;
+.terminal-menubar .nav-link {
+    padding: 3px 8px;
+    color: rgb(var(--text-rgb));
+    font-size: 0.82rem;
+    font-weight: 300;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
-.nav-link.text-monospace:hover {
-    text-decoration: underline;
+.terminal-menubar .nav-link:hover {
+    background-color: rgba(var(--accent-rgb), 0.14);
+    color: rgb(var(--accent-rgb));
+    text-decoration: none;
+}
+
+.terminal-menubar .nav-link.active-page {
+    color: rgb(var(--accent-rgb));
+    font-weight: 500;
 }
 
 .page-footer {
@@ -548,9 +568,122 @@ code {
 }
 
 /* Projects gallery cards (projects-grid-cards.html) */
+.projects-page .projects-cards {
+    padding-top: 16px;
+    padding-bottom: 0;
+}
+
+.projects-page .projects-cards .heading {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.projects-page .projects-cards .heading h2 {
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.projects-page .projects-cards .heading h2::before {
+    content: '> ';
+    color: rgba(var(--accent-rgb), 0.7);
+}
+
+.projects-page .card {
+    display: flex;
+    flex-direction: column;
+    height: calc(100% - 30px);
+    background-color: rgba(var(--panel-rgb), 0.72) !important;
+    border: 1px solid rgb(var(--border-rgb)) !important;
+    box-shadow: none !important;
+}
+
+.projects-page .card > a {
+    display: block;
+    line-height: 0;
+}
+
 .projects-page .card-img-top {
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     object-position: center;
+    box-shadow: none !important;
+}
+
+.projects-page .card img {
+    box-shadow: none !important;
+}
+
+.projects-page .card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 16px 18px 18px;
+}
+
+.projects-page .card h6 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.projects-page .card h6 a {
+    color: rgb(var(--accent-rgb));
+    text-decoration: none;
+}
+
+.projects-page .card h6 a:hover {
+    text-decoration: underline;
+}
+
+.projects-page .card-body .project-desc {
+    margin: 0 0 12px;
+    color: rgba(var(--text-rgb), 0.78);
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.projects-page .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+.projects-page .project-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgb(var(--border-subtle-rgb));
+    color: rgb(var(--accent-rgb));
+    font-size: 20px;
+    line-height: 1;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.projects-page .project-links a:hover,
+.projects-page .project-links a:focus-visible {
+    background-color: rgba(var(--accent-rgb), 0.14);
+    border-color: rgb(var(--accent-rgb));
+    color: rgb(var(--accent-rgb));
+    text-decoration: none;
+}
+
+.projects-page .project-links a:focus-visible {
+    outline: 2px solid rgb(var(--accent-rgb));
+    outline-offset: 2px;
+}
+
+.projects-page .project-links i {
+    line-height: 1;
 }

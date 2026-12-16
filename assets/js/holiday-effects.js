@@ -92,7 +92,7 @@
   /* ===================== Christmas ===================== */
   function initChristmas() {
     injectStyle(
-      '.holiday-xmas-lights{position:fixed;top:0;left:0;right:0;height:38px;display:flex;' +
+      '.holiday-xmas-lights{position:fixed;top:34px;left:0;right:0;height:38px;display:flex;' +
       'justify-content:space-around;align-items:flex-start;pointer-events:none;z-index:10002}' +
       '.holiday-xmas-lights::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:#3a4a3f}' +
       '.holiday-xmas-bulb{position:relative;width:12px;height:19px;margin-top:9px;background:var(--bulb-color);' +

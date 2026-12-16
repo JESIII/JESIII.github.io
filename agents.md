@@ -13,7 +13,8 @@ The whole site is styled as a **terminal**:
 - Color schemes are defined as RGB custom-property tokens in `main.css` (`:root` is the default green-black "Phosphor Black" scheme; `data-theme` on `<html>` supports `amber`, `green`, `green-black`, `green-charcoal`, `green-graphite`, `blue`, `plum`, `plum-black`, `plum-charcoal`, and `plum-graphite`).
 - Fonts: `JetBrains Mono` (weights 300/400/500, fallback `Courier New`/monospace) for body and the ASCII portrait; `Lato` available too. Loaded from Google Fonts.
 - No CRT overlay effects: scanlines, flicker, glitch, vignette/bulge, signal jitter, and text glow are intentionally removed.
-- Terminal-window chrome (a title-bar strip with `john@jesiii: ~/portfolio`) on the landing page, flush beneath the navbar.
+- Shared top menu bar: a thin 34px `.terminal-menubar` with plain Home / Projects / LinkedIn links (no logo, dropdown, or hamburger; active link highlighted in the accent color).
+- Terminal-window chrome (a title-bar strip with `john@jesiii: ~/portfolio`) on the landing page, flush beneath the menu bar.
 - Date-triggered seasonal effects: `birthday-confetti.js` (Sep 17, 15-second confetti shower) and `holiday-effects.js` (Dec 25 Christmas lights + ASCII nativity, Oct 31 translucent ghosts, Feb 14 beating hearts, Thanksgiving turkey crossing the bottom, Easter clickable egg that cracks into "He is risen!"). Animated effects are skipped when `prefers-reduced-motion` is set.
 - Cards and controls are square-cornered, flat terminal panes (no rounded corners or soft shadows), with boxed inner entries and square chips.
 - Buttons share the panel/title-bar palette with subtle borders; links are body-colored with underline and accent on hover.
@@ -32,8 +33,8 @@ The vibe is intentionally nostalgic / hacker-terminal. Keep this aesthetic when 
 ## Architecture notes
 
 - **No build step, no framework.** Plain static HTML/CSS/JS. Do not introduce a bundler or framework unless asked.
-- **Navbar + footer are duplicated** on every page by hand. The navbar is also loaded dynamically via an include pattern: `<div data-include="/assets/components/navbar.html"></div>`, processed by `assets/js/include-components.js`. That script fetches the partial, injects it, and highlights the active nav link based on the current URL.
-  - Because of this, editing the navbar means editing `assets/components/navbar.html` (the source of truth), not each page's copy.
+- **Footer is duplicated** on every page by hand. The thin top menu bar is loaded dynamically via an include pattern: `<div data-include="/assets/components/navbar.html"></div>`, processed by `assets/js/include-components.js`. That script fetches the partial, injects it, and highlights the active `nav a.nav-link` based on the current URL.
+  - Because of this, editing the menu bar means editing `assets/components/navbar.html` (the source of truth), not each page's copy.
 - **Pages share a common head** (fonts, bootstrap, main.css, Navigation-Clean.css) and a common footer block. `main.css` is now linked on all 9 pages (previously only index + projects-grid-cards), so every page carries the CRT/terminal theme. It's loaded before `Navigation-Clean.css`.
 - **Per-page `<main>` wrapper classes** drive page-specific styling in `main.css`: `.contact-page`, `.cv-page`, `.twitch-page`, `.game-buddy-page`, `.etf-page`, `.landing-page`, and `.projects-page`. Each page's content sits inside `<main class="page <classname>">`.
 - **Home page cards** are split across two `.home-columns` columns (About + Experience on the left; Skills, Education/Languages/Projects, Certifications, GitHub on the right). `linkedin.js` renders each section into any container with `data-li-sections="about,experience,..."`; if none exist it falls back to rendering everything into `#linkedin-render`.
@@ -43,7 +44,7 @@ The vibe is intentionally nostalgic / hacker-terminal. Keep this aesthetic when 
 | File | Purpose | Notes |
 | --- | --- | --- |
 | `index.html` | Home / landing | ASCII portrait avatar, intro blurb with dynamic age via `getAge()`, LinkedIn sections split into balanced cards (`data-li-sections`), GitHub repos grid (JS-rendered). Loads `main.css` + `home-extras.css`. |
-| `projects-grid-cards.html` | Projects gallery | **OUT OF SCOPE for CSS work** — do not modify. Card grid linking to project pages. |
+| `projects-grid-cards.html` | Projects gallery | Terminal-styled card grid linking to project pages; external links use icon buttons (GitHub, App Store, Flickr, local demos). |
 | `contact.html` | Contact form | Smart-Forms contact page. |
 | `cv.html` | Resume | Embeds `files/resume.pdf` in an iframe. |
 | `twitch.html` | Twitch stream | Two Twitch embeds (video + chat) for channel `zirjohn`. |
