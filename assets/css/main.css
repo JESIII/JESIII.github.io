@@ -687,3 +687,97 @@ code {
 .projects-page .project-links i {
     line-height: 1;
 }
+
+/* Happy Fortresses in-progress gallery */
+.projects-page .happy-fortresses {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid rgb(var(--border-subtle-rgb));
+}
+
+.projects-page .happy-fortresses h2 {
+    margin: 0 0 10px;
+    font-size: 1.35rem;
+    font-weight: 400;
+}
+
+.projects-page .happy-fortresses h2::before {
+    content: '> ';
+    color: rgba(var(--accent-rgb), 0.7);
+}
+
+.projects-page .hf-badge {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border: 1px solid rgb(var(--border-rgb));
+    color: rgb(var(--accent-rgb));
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    vertical-align: middle;
+}
+
+.projects-page .hf-desc {
+    max-width: 860px;
+    margin: 0 0 18px;
+    color: rgba(var(--text-rgb), 0.8);
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.projects-page .hf-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.projects-page .hf-gallery figure {
+    margin: 0;
+    padding: 8px;
+    background-color: rgba(var(--panel-rgb), 0.72);
+    border: 1px solid rgb(var(--border-rgb));
+}
+
+.projects-page .hf-gallery a {
+    display: block;
+    line-height: 0;
+    overflow: hidden;
+}
+
+.projects-page .hf-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+.projects-page .hf-gallery a:hover img,
+.projects-page .hf-gallery a:focus-visible img {
+    transform: scale(1.03);
+}
+
+.projects-page .hf-gallery a:focus-visible {
+    outline: 2px solid rgb(var(--accent-rgb));
+    outline-offset: 2px;
+}
+
+.projects-page .hf-gallery figcaption {
+    padding-top: 8px;
+    color: rgba(var(--text-rgb), 0.75);
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+@media (max-width: 991.98px) {
+    .projects-page .hf-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 575.98px) {
+    .projects-page .hf-gallery {
+        grid-template-columns: 1fr;
+    }
+}
