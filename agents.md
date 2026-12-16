@@ -14,7 +14,6 @@ The whole site is styled as a **returnd terminal / CRT monitor**:
 - Fonts: `Abel` (fallback `monospace`) for body, `Lato` available too. Loaded from Google Fonts.
 - CRT effect layered over the page via CSS: slowly drifting horizontal scanlines (`body::after`, rolling-shutter style). No other CRT flicker, glitch, edge vignette/bulge, or signal jitter effects are used.
 - Terminal-window chrome (a title-bar strip with `john@jesiii: ~/portfolio`) on the landing page.
-- Small sound effect via `assets/js/terminal-fx.js`: a soft mouse click on click.
 - Buttons are dark teal with gray borders; links are white/gray with underline.
 
 The vibe is intentionally nostalgic / hacker-terminal. Keep this aesthetic when improving CSS — don't modernize it into a clean light theme.
@@ -70,7 +69,6 @@ The vibe is intentionally nostalgic / hacker-terminal. Keep this aesthetic when 
 
 ```
 assets/
-  audio/            # synthesized WAV sound effect: mouse-click.wav
   bootstrap/        # vendored Bootstrap 4 CSS + JS (unchanged)
   components/       # navbar.html (dynamic nav partial)
   css/              # all stylesheets:
@@ -80,8 +78,7 @@ assets/
   fonts/            # ionicons webfont files ONLY (.eot/.svg/.ttf/.woff) — no CSS here now
   img/              # site images (avatar, logos, screenshots, icons)
   js/               # application JS: github.js, linkedin.js, etf.js, theme.js,
-                      include-components.js, terminal-fx.js, aswilanga.js,
-                      langtonsant.js
+                      include-components.js, aswilanga.js, langtonsant.js
   js/vendor/        # third-party libs: jquery.min.js, smart-forms.min.js
 ```
 
