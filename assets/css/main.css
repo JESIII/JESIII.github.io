@@ -3,8 +3,7 @@
    The file currently in the repo is corrupt (placeholder text), so the
    browser falls back to `auto` until a valid .cur is dropped in. */
 /* Clip stray horizontal overflow (e.g. the terminal title-bar's negative
-   margins + sub-pixel jitter) so the page never grows a flickering
-   horizontal scrollbar at the bottom. */
+   margins) so the page never grows a horizontal scrollbar at the bottom. */
 html, body {
     overflow-x: hidden;
 }
@@ -14,13 +13,6 @@ body {
     background-color: rgb(0, 42, 68);
     color: rgb(230, 230, 230);
     font-family: 'Abel', monospace;
-}
-
-/* Guard against a stale cached copy of the old flicker overlay element. */
-.crt-flicker {
-    display: none !important;
-    animation: none !important;
-    opacity: 0 !important;
 }
 
 /* ===== CRT Scanlines =====
@@ -75,9 +67,9 @@ body::after {
 }
 
 /* ===== Navbar =====
-   Lifted above the CRT overlays (z 9998/9999) so the top-edge vignette
-   can't darken it into invisibility. position:relative + z-index keeps it
-   both visible and clickable. */
+   Lifted above the CRT scanline overlay (z-index 9999) so the lines never
+   paint over the navbar. position:relative + z-index keeps it both visible
+   and clickable. */
 .navbar {
     position: relative;
     z-index: 10000;
