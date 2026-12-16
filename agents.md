@@ -44,7 +44,8 @@ The vibe is intentionally nostalgic / hacker-terminal. Keep this aesthetic when 
 | File | Purpose | Notes |
 | --- | --- | --- |
 | `index.html` | Home / landing | ASCII portrait avatar, intro blurb with dynamic age via `getAge()`, LinkedIn sections split into balanced cards (`data-li-sections`), GitHub repos grid (JS-rendered). Loads `main.css` + `home-extras.css`. |
-| `projects-grid-cards.html` | Projects gallery | Terminal-styled card grid for recent GitHub projects and older demos, plus an in-progress Happy Fortresses screenshot gallery. External links use icon buttons (GitHub, Google Play, App Store, Flickr, local demos). |
+| `projects-grid-cards.html` | Projects gallery | Terminal-styled card grid for recent GitHub projects and older demos. Includes a Happy Fortresses card linking to its separate screenshot gallery page. External links use icon buttons (GitHub, Google Play, App Store, Flickr, local demos). |
+| `happy-fortresses.html` | Happy Fortresses gallery | Standalone terminal-styled screenshot gallery for the in-progress Godot 4.8 castle-siege game; images live in `assets/img/happyfortresses/`. |
 | `contact.html` | Contact form | Smart-Forms contact page. |
 | `cv.html` | Resume | Embeds `files/resume.pdf` in an iframe. |
 | `twitch.html` | Twitch stream | Two Twitch embeds (video + chat) for channel `zirjohn`. |

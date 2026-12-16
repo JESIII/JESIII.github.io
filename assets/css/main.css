@@ -334,8 +334,8 @@ code {
 
 /* ---------- 6. Landing page ---------- */
 /* Terminal window chrome — top title/menubar strip */
-.page.landing-page::before {
-    content: 'john@jesiii: ~/portfolio';
+.page.landing-page::before,
+.page.happy-fortresses-page::before {
     display: block;
     background-color: rgb(var(--titlebar-rgb));
     border-bottom: 1px solid rgb(var(--border-rgb));
@@ -344,6 +344,14 @@ code {
     color: rgb(var(--accent-console-rgb));
     font-size: 0.8rem;
     letter-spacing: 1px;
+}
+
+.page.landing-page::before {
+    content: 'john@jesiii: ~/portfolio';
+}
+
+.page.happy-fortresses-page::before {
+    content: 'john@jesiii: ~/projects/happy-fortresses';
 }
 
 .ascii-avatar {
@@ -689,24 +697,28 @@ code {
 }
 
 /* Happy Fortresses in-progress gallery */
-.projects-page .happy-fortresses {
-    margin-top: 28px;
-    padding-top: 22px;
-    border-top: 1px solid rgb(var(--border-subtle-rgb));
+.happy-fortresses-page .happy-fortresses {
+    margin-top: 0;
+    padding-top: 8px;
 }
 
-.projects-page .happy-fortresses h2 {
+.happy-fortresses-page .hf-back {
+    margin: 0 0 14px;
+    font-size: 0.85rem;
+}
+
+.happy-fortresses-page .happy-fortresses h2 {
     margin: 0 0 10px;
     font-size: 1.35rem;
     font-weight: 400;
 }
 
-.projects-page .happy-fortresses h2::before {
+.happy-fortresses-page .happy-fortresses h2::before {
     content: '> ';
     color: rgba(var(--accent-rgb), 0.7);
 }
 
-.projects-page .hf-badge {
+.happy-fortresses-page .hf-badge {
     display: inline-block;
     margin-left: 8px;
     padding: 2px 8px;
@@ -717,7 +729,7 @@ code {
     vertical-align: middle;
 }
 
-.projects-page .hf-desc {
+.happy-fortresses-page .hf-desc {
     max-width: 860px;
     margin: 0 0 18px;
     color: rgba(var(--text-rgb), 0.8);
@@ -725,26 +737,26 @@ code {
     line-height: 1.6;
 }
 
-.projects-page .hf-gallery {
+.happy-fortresses-page .hf-gallery {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
 }
 
-.projects-page .hf-gallery figure {
+.happy-fortresses-page .hf-gallery figure {
     margin: 0;
     padding: 8px;
     background-color: rgba(var(--panel-rgb), 0.72);
     border: 1px solid rgb(var(--border-rgb));
 }
 
-.projects-page .hf-gallery a {
+.happy-fortresses-page .hf-gallery a {
     display: block;
     line-height: 0;
     overflow: hidden;
 }
 
-.projects-page .hf-gallery img {
+.happy-fortresses-page .hf-gallery img {
     display: block;
     width: 100%;
     height: auto;
@@ -753,17 +765,17 @@ code {
     transition: transform 0.2s ease;
 }
 
-.projects-page .hf-gallery a:hover img,
-.projects-page .hf-gallery a:focus-visible img {
+.happy-fortresses-page .hf-gallery a:hover img,
+.happy-fortresses-page .hf-gallery a:focus-visible img {
     transform: scale(1.03);
 }
 
-.projects-page .hf-gallery a:focus-visible {
+.happy-fortresses-page .hf-gallery a:focus-visible {
     outline: 2px solid rgb(var(--accent-rgb));
     outline-offset: 2px;
 }
 
-.projects-page .hf-gallery figcaption {
+.happy-fortresses-page .hf-gallery figcaption {
     padding-top: 8px;
     color: rgba(var(--text-rgb), 0.75);
     font-size: 0.8rem;
@@ -771,13 +783,13 @@ code {
 }
 
 @media (max-width: 991.98px) {
-    .projects-page .hf-gallery {
+    .happy-fortresses-page .hf-gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 575.98px) {
-    .projects-page .hf-gallery {
+    .happy-fortresses-page .hf-gallery {
         grid-template-columns: 1fr;
     }
 }
