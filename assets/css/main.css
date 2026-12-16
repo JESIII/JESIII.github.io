@@ -1,193 +1,227 @@
-/* ===== Custom terminal cursor =====
-   assets/img/finger.cur must be a REAL .cur binary.
-   The file currently in the repo is corrupt (placeholder text), so the
-   browser falls back to `auto` until a valid .cur is dropped in. */
-/* Clip stray horizontal overflow (e.g. the terminal title-bar's negative
-   margins) so the page never grows a horizontal scrollbar at the bottom. */
-html, body {
+/* ============================================================
+   JESIII.github.io — Core terminal theme
+   ------------------------------------------------------------
+   Sections:
+     1. Color schemes (CSS custom properties)
+     2. Base & layout
+     3. Navigation & footer
+     4. Typography, links & buttons
+     5. Cards, code, scrollbars & selection
+     6. Landing page (title bar, ASCII portrait, intro)
+     7. Page-specific styles
+   ============================================================ */
+
+/* ---------- 1. Color schemes ----------
+   Theme colors are stored as comma-separated RGB triplets so they can be
+   used as rgb(var(--token)) or rgba(var(--token), alpha).
+   Default is Phosphor Black (green on black); set data-theme on <html>
+   to switch to amber, green, blue, plum, or any of their black/gray
+   variants. */
+:root {
+    --bg-rgb: 0, 0, 0;
+    --panel-rgb: 18, 18, 18;
+    --titlebar-rgb: 27, 27, 27;
+    --inset-rgb: 8, 8, 8;
+    --hover-rgb: 35, 52, 40;
+    --chip-rgb: 22, 28, 24;
+    --border-rgb: 66, 80, 70;
+    --border-subtle-rgb: 38, 42, 39;
+    --text-rgb: 220, 245, 225;
+    --muted-rgb: 140, 160, 146;
+    --accent-rgb: 77, 255, 122;
+    --accent-console-rgb: 175, 240, 200;
+    --scroll-thumb-rgb: 52, 58, 54;
+}
+
+:root[data-theme="amber"] {
+    --bg-rgb: 0, 42, 68;
+    --panel-rgb: 0, 50, 80;
+    --titlebar-rgb: 20, 60, 90;
+    --inset-rgb: 0, 30, 50;
+    --hover-rgb: 40, 80, 120;
+    --chip-rgb: 0, 60, 80;
+    --border-rgb: 100, 100, 100;
+    --border-subtle-rgb: 60, 60, 60;
+    --text-rgb: 230, 230, 230;
+    --muted-rgb: 153, 170, 170;
+    --accent-rgb: 255, 170, 34;
+    --accent-console-rgb: 180, 220, 210;
+    --scroll-thumb-rgb: 60, 60, 60;
+}
+
+:root[data-theme="green"] {
+    --bg-rgb: 4, 16, 10;
+    --panel-rgb: 10, 32, 20;
+    --titlebar-rgb: 16, 48, 30;
+    --inset-rgb: 3, 13, 8;
+    --hover-rgb: 26, 72, 45;
+    --chip-rgb: 10, 44, 26;
+    --border-rgb: 62, 107, 78;
+    --border-subtle-rgb: 31, 62, 43;
+    --text-rgb: 215, 245, 222;
+    --muted-rgb: 140, 180, 150;
+    --accent-rgb: 77, 255, 122;
+    --accent-console-rgb: 174, 244, 206;
+    --scroll-thumb-rgb: 40, 78, 53;
+}
+
+:root[data-theme="blue"] {
+    --bg-rgb: 7, 17, 34;
+    --panel-rgb: 12, 29, 56;
+    --titlebar-rgb: 19, 45, 82;
+    --inset-rgb: 5, 13, 26;
+    --hover-rgb: 28, 62, 112;
+    --chip-rgb: 15, 43, 78;
+    --border-rgb: 78, 110, 152;
+    --border-subtle-rgb: 42, 64, 96;
+    --text-rgb: 224, 238, 255;
+    --muted-rgb: 146, 170, 200;
+    --accent-rgb: 107, 210, 255;
+    --accent-console-rgb: 196, 228, 255;
+    --scroll-thumb-rgb: 47, 73, 112;
+}
+
+:root[data-theme="plum"] {
+    --bg-rgb: 24, 12, 34;
+    --panel-rgb: 38, 20, 54;
+    --titlebar-rgb: 55, 28, 78;
+    --inset-rgb: 17, 8, 25;
+    --hover-rgb: 73, 40, 103;
+    --chip-rgb: 56, 29, 80;
+    --border-rgb: 121, 94, 148;
+    --border-subtle-rgb: 72, 51, 93;
+    --text-rgb: 240, 230, 248;
+    --muted-rgb: 178, 158, 196;
+    --accent-rgb: 255, 121, 198;
+    --accent-console-rgb: 226, 203, 255;
+    --scroll-thumb-rgb: 91, 65, 117;
+}
+
+/* Green variants on black / dark gray */
+:root[data-theme="green-charcoal"] {
+    --bg-rgb: 24, 26, 25;
+    --panel-rgb: 34, 37, 36;
+    --titlebar-rgb: 45, 50, 47;
+    --inset-rgb: 16, 18, 17;
+    --hover-rgb: 46, 66, 54;
+    --chip-rgb: 33, 48, 39;
+    --border-rgb: 86, 104, 92;
+    --border-subtle-rgb: 55, 64, 58;
+    --text-rgb: 226, 236, 229;
+    --muted-rgb: 158, 176, 164;
+    --accent-rgb: 105, 240, 148;
+    --accent-console-rgb: 192, 240, 210;
+    --scroll-thumb-rgb: 67, 79, 71;
+}
+
+:root[data-theme="green-graphite"] {
+    --bg-rgb: 36, 38, 37;
+    --panel-rgb: 48, 51, 49;
+    --titlebar-rgb: 61, 66, 63;
+    --inset-rgb: 27, 29, 28;
+    --hover-rgb: 56, 78, 64;
+    --chip-rgb: 42, 57, 48;
+    --border-rgb: 104, 120, 109;
+    --border-subtle-rgb: 68, 78, 71;
+    --text-rgb: 232, 240, 234;
+    --muted-rgb: 168, 184, 173;
+    --accent-rgb: 141, 255, 176;
+    --accent-console-rgb: 207, 247, 222;
+    --scroll-thumb-rgb: 79, 92, 83;
+}
+
+/* Plum variants on black / dark gray */
+:root[data-theme="plum-black"] {
+    --bg-rgb: 6, 5, 7;
+    --panel-rgb: 19, 18, 20;
+    --titlebar-rgb: 28, 26, 30;
+    --inset-rgb: 10, 9, 11;
+    --hover-rgb: 55, 39, 58;
+    --chip-rgb: 31, 24, 33;
+    --border-rgb: 78, 64, 84;
+    --border-subtle-rgb: 42, 37, 45;
+    --text-rgb: 242, 234, 246;
+    --muted-rgb: 163, 151, 170;
+    --accent-rgb: 255, 121, 198;
+    --accent-console-rgb: 224, 203, 255;
+    --scroll-thumb-rgb: 58, 50, 63;
+}
+
+:root[data-theme="plum-charcoal"] {
+    --bg-rgb: 27, 25, 29;
+    --panel-rgb: 38, 36, 41;
+    --titlebar-rgb: 51, 48, 55;
+    --inset-rgb: 19, 18, 21;
+    --hover-rgb: 70, 53, 79;
+    --chip-rgb: 44, 36, 50;
+    --border-rgb: 101, 88, 109;
+    --border-subtle-rgb: 63, 57, 69;
+    --text-rgb: 238, 232, 241;
+    --muted-rgb: 170, 159, 177;
+    --accent-rgb: 255, 138, 209;
+    --accent-console-rgb: 214, 194, 255;
+    --scroll-thumb-rgb: 77, 68, 84;
+}
+
+:root[data-theme="plum-graphite"] {
+    --bg-rgb: 39, 37, 41;
+    --panel-rgb: 52, 49, 55;
+    --titlebar-rgb: 66, 62, 70;
+    --inset-rgb: 29, 27, 31;
+    --hover-rgb: 83, 63, 89;
+    --chip-rgb: 58, 47, 63;
+    --border-rgb: 115, 102, 122;
+    --border-subtle-rgb: 77, 70, 83;
+    --text-rgb: 244, 238, 247;
+    --muted-rgb: 180, 169, 187;
+    --accent-rgb: 255, 154, 216;
+    --accent-console-rgb: 226, 208, 244;
+    --scroll-thumb-rgb: 91, 81, 97;
+}
+
+/* ---------- 2. Base & layout ---------- */
+html,
+body {
     overflow-x: hidden;
 }
 
 body {
     cursor: url('../img/finger.cur'), auto;
-    background-color: rgb(0, 42, 68);
-    color: rgb(230, 230, 230);
-    font-family: 'Abel', monospace;
+    background-color: rgb(var(--bg-rgb));
+    color: rgb(var(--text-rgb));
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-weight: 300;
 }
 
-/* ===== CRT Scanlines =====
-   Horizontal lines that drift slowly downward like a rolling shutter /
-   vertical-sync crawl. One 4px cycle takes 7s, so the movement is slow
-   and continuous. Overlaid on top of content. */
-body::after {
-    content: '';
-    position: fixed;
-    top: -4px;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 9999;
-    pointer-events: none;
-    background: linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0) 50%,
-        rgba(0, 0, 0, 0.22) 50%
-    );
-    background-size: 100% 4px;
-    animation: crt-scanline-scroll 7s linear infinite;
-}
-
-@keyframes crt-scanline-scroll {
-    from { transform: translateY(0); }
-    to   { transform: translateY(4px); }
-}
-
-/* ===== Main content: full-width, left-justified like a terminal ===== */
-
-@media (prefers-reduced-motion: reduce) {
-    body::after {
-        animation: none;
-    }
-}
-
-/* ===== CRT Bloom / Phosphor Glow =====
-   Orange text bleeds slightly into its neighbors. */
-.text-monospace {
-    color: rgb(255, 170, 34) !important;
-    text-shadow:
-        0 0 3px rgba(255, 170, 34, 0.55),
-        0 0 10px rgba(255, 170, 34, 0.25);
-}
-
-/* ===== Terminal-style cards ===== */
-.card.bg-dark {
-    background-color: rgba(0, 50, 80, 0.7) !important;
-    border: 1px solid rgb(60, 60, 60) !important;
-    box-shadow: none !important;
-}
-
-/* ===== Navbar =====
-   Lifted above the CRT scanline overlay (z-index 9999) so the lines never
-   paint over the navbar. position:relative + z-index keeps it both visible
-   and clickable. */
-.navbar {
-    position: relative;
-    z-index: 10000;
-    background-color: rgba(0, 50, 80, 0.95) !important;
-    border-bottom: 1px solid rgb(100, 100, 100);
-}
-
-/* ===== Shared page container (all pages) =====
-   Only the landing page had bespoke styling before; this gives every
-   <main class="page ..."> consistent spacing and a subtle terminal panel. */
 .page {
     max-width: 100%;
-    margin: 40px 0;
+    margin: 0 0 40px;
     padding: 24px 28px;
-    background-color: rgba(0, 50, 80, 0.9);
-    border: 2px solid rgb(100, 100, 100);
+    background-color: rgba(var(--panel-rgb), 0.9);
+    border: 2px solid rgb(var(--border-rgb));
     box-shadow: none;
     text-align: left;
 }
 
-/* Terminal window chrome — top title/menubar strip (landing only) */
-.page.landing-page::before,
-.page.lanidng-page::before {
-    content: 'john@jesiii: ~/portfolio';
-    display: block;
-    background-color: rgb(20, 60, 90);
-    border-bottom: 1px solid rgb(100, 100, 100);
-    padding: 4px 10px;
-    margin: -24px -28px 20px;
-    color: rgb(180, 220, 210);
-    font-size: 0.8rem;
-    letter-spacing: 1px;
-    text-shadow: 0 0 4px rgba(255, 170, 34, 0.3);
+/* ---------- 3. Navigation & footer ---------- */
+.navbar {
+    position: relative;
+    z-index: 10000;
+    background-color: rgba(var(--panel-rgb), 0.95) !important;
+    border-bottom: 1px solid rgb(var(--border-rgb));
 }
 
-/* ===== Landing ASCII portrait ===== */
-.ascii-avatar {
-    display: block;
-    width: max-content;
-    max-width: 100%;
-    margin: 0 auto 24px;
-    padding: 0;
-    background: none;
-    border: none;
-    color: rgb(255, 170, 34);
-    font-family: 'Courier New', Courier, monospace;
-    font-size: clamp(7px, 1.6vw, 8px);
-    line-height: 1.09;
-    text-align: left;
-    white-space: pre;
-    overflow: hidden;
-    text-shadow:
-        0 0 3px rgba(255, 170, 34, 0.45),
-        0 0 8px rgba(255, 170, 34, 0.2);
+.nav-link.active-page {
+    font-weight: 700;
 }
 
-/* Landing intro: left-aligned terminal profile with tight spacing above cards */
-.page.landing-page .portfolio-block.block-intro,
-.page.lanidng-page .portfolio-block.block-intro {
-    text-align: left;
-    padding-top: 24px;
-    padding-bottom: 12px;
-}
-.page.landing-page .block-intro .ascii-avatar,
-.page.lanidng-page .block-intro .ascii-avatar {
-    margin: 0 0 18px;
-}
-.page.landing-page .block-intro .about-me,
-.page.lanidng-page .block-intro .about-me {
-    max-width: none;
-    margin: 0;
-}
-.page.landing-page .block-intro p,
-.page.lanidng-page .block-intro p {
-    margin-bottom: 0;
-}
-.page.landing-page #external-data,
-.page.lanidng-page #external-data {
-    padding-top: 0;
-    padding-bottom: 24px;
-}
-
-/* ===== Headings ===== */
-h1, h2, h3, h4, h5, h6 {
-    color: rgb(255, 170, 34);
-    text-shadow:
-        0 0 3px rgba(255, 170, 34, 0.55),
-        0 0 10px rgba(255, 170, 34, 0.25);
-    margin-top: 0.6em;
-}
-
-/* ===== Links (amber glow on hover instead of flat gray) ===== */
-a {
-    color: rgb(230, 230, 230);
+.nav-link.text-monospace:hover {
     text-decoration: underline;
 }
 
-a:hover {
-    color: rgb(255, 170, 34);
-    text-shadow: 0 0 6px rgba(255, 170, 34, 0.7);
-}
-
-/* ===== Buttons ===== */
-.btn-primary {
-    background-color: rgb(20, 60, 90) !important;
-    color: rgb(230, 230, 230) !important;
-    border: 1px solid rgb(60, 60, 60);
-}
-
-.btn-primary:hover {
-    background-color: rgb(40, 80, 120) !important;
-    box-shadow: 0 0 8px rgba(255, 170, 34, 0.4);
-}
-
-/* ===== Footer ===== */
 .page-footer {
-    background-color: rgba(0, 42, 68, 0.9) !important;
-    border-top: 1px solid rgb(60, 60, 60);
+    background-color: rgba(var(--bg-rgb), 0.9) !important;
+    border-top: 1px solid rgb(var(--border-subtle-rgb));
     margin-top: 30px;
     padding: 16px 0;
 }
@@ -196,78 +230,254 @@ a:hover {
     margin-right: 14px;
 }
 
-/* ===== Code blocks ===== */
-pre, code {
-    background-color: rgba(0, 30, 50, 0.9);
-    border: 1px solid rgb(60, 60, 60);
-    padding: 8px;
-    font-family: 'Abel', monospace;
+/* ---------- 4. Typography, links & buttons ---------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: rgb(var(--accent-rgb));
+    font-weight: 400;
+    margin-top: 0.6em;
 }
 
-/* ===== Scrollbars ===== */
+.text-monospace {
+    color: rgb(var(--accent-rgb)) !important;
+    font-family: inherit;
+}
+
+strong,
+b {
+    font-weight: 500;
+}
+
+a {
+    color: rgb(var(--text-rgb));
+    text-decoration: underline;
+}
+
+a:hover {
+    color: rgb(var(--accent-rgb));
+}
+
+.btn-primary {
+    background-color: rgb(var(--titlebar-rgb)) !important;
+    color: rgb(var(--text-rgb)) !important;
+    border: 1px solid rgb(var(--border-subtle-rgb));
+}
+
+.btn-primary:hover {
+    background-color: rgb(var(--hover-rgb)) !important;
+    box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.4);
+}
+
+/* ---------- 5. Cards, code, scrollbars & selection ---------- */
+/* Square, flat terminal panes — no rounded corners or soft shadows. */
+.card,
+.card-img-top,
+.btn,
+.form-control,
+.li-chip,
+.repo-lang,
+.carousel-indicators li {
+    border-radius: 0 !important;
+}
+
+.card.bg-dark {
+    background-color: rgba(var(--panel-rgb), 0.7) !important;
+    border: 1px solid rgb(var(--border-subtle-rgb)) !important;
+    box-shadow: none !important;
+}
+
+pre,
+code {
+    background-color: rgba(var(--inset-rgb), 0.9);
+    border: 1px solid rgb(var(--border-subtle-rgb));
+    padding: 8px;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-weight: 300;
+}
+
 ::-webkit-scrollbar {
-    background-color: rgba(230, 230, 230, 0.3) !important;
+    background-color: rgba(var(--text-rgb), 0.3) !important;
 }
 
 ::-webkit-scrollbar-thumb {
-    background-color: rgb(60, 60, 60);
+    background-color: rgb(var(--scroll-thumb-rgb));
 }
 
-/* ===== Selection ===== */
 ::selection {
-    background-color: rgb(40, 80, 120);
-    color: rgb(230, 230, 230);
+    background-color: rgb(var(--hover-rgb));
+    color: rgb(var(--text-rgb));
 }
 
-/* ===== Contact form (contact.html, bdmsupport.html) ===== */
+/* ---------- 6. Landing page ---------- */
+/* Terminal window chrome — top title/menubar strip */
+.page.landing-page::before {
+    content: 'john@jesiii: ~/portfolio';
+    display: block;
+    background-color: rgb(var(--titlebar-rgb));
+    border-bottom: 1px solid rgb(var(--border-rgb));
+    padding: 4px 10px;
+    margin: -24px -28px 12px;
+    color: rgb(var(--accent-console-rgb));
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.ascii-avatar {
+    float: right;
+    width: max-content;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    color: rgb(var(--accent-rgb));
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-weight: 300;
+    font-size: clamp(7px, 1.6vw, 8px);
+    line-height: 1.09;
+    text-align: left;
+    white-space: pre;
+    overflow: hidden;
+    /* Wrap the intro text around the left (front) contour of the portrait. */
+    shape-outside: polygon(29.2% 0.0%, 29.2% 1.4%, 20.8% 4.2%, 18.8% 6.9%, 16.7% 9.7%, 14.6% 12.5%, 14.6% 15.3%, 14.6% 18.1%, 14.6% 20.8%, 14.6% 23.6%, 16.7% 26.4%, 12.5% 29.2%, 12.5% 31.9%, 12.5% 34.7%, 12.5% 37.5%, 16.7% 40.3%, 18.8% 43.1%, 18.8% 45.8%, 20.8% 48.6%, 22.9% 51.4%, 25.0% 54.2%, 27.1% 56.9%, 27.1% 59.7%, 31.2% 62.5%, 25.0% 65.3%, 16.7% 68.1%, 6.2% 70.8%, 0.0% 73.6%, 0.0% 76.4%, 2.1% 79.2%, 4.2% 81.9%, 8.3% 84.7%, 10.4% 87.5%, 14.6% 90.3%, 18.8% 93.1%, 25.0% 95.8%, 33.3% 98.6%, 33.3% 100.0%, 100.0% 100.0%, 100.0% 0.0%);
+    shape-margin: 16px;
+}
+
+.page.landing-page .block-intro {
+    text-align: left;
+    padding-top: 8px;
+    padding-bottom: 12px;
+}
+
+.page.landing-page .block-intro .container {
+    display: flow-root;
+}
+
+.page.landing-page .block-intro .about-me {
+    max-width: none;
+    margin: 0;
+}
+
+.page.landing-page .block-intro p {
+    margin-bottom: 0;
+}
+
+@media (max-width: 767.98px) {
+    .ascii-avatar {
+        float: none;
+        shape-outside: none;
+        shape-margin: 0;
+        margin: 0 0 18px;
+    }
+}
+
+.page.landing-page #external-data {
+    padding-top: 0;
+    padding-bottom: 24px;
+}
+
+/* ---------- 7. Page-specific styles ---------- */
+
+/* Contact form (contact.html, bdmsupport.html) */
 .contact-page .form-group {
     margin-bottom: 18px;
 }
 
 .contact-page label {
     display: block;
-    color: rgb(255, 170, 34);
-    text-shadow: 0 0 3px rgba(255, 170, 34, 0.55);
+    color: rgb(var(--accent-rgb));
     margin-bottom: 6px;
 }
 
 .contact-page .form-control {
-    background-color: rgba(0, 30, 50, 0.8) !important;
-    border: 1px solid rgb(60, 60, 60) !important;
-    color: rgb(230, 230, 230) !important;
+    background-color: rgba(var(--inset-rgb), 0.8) !important;
+    border: 1px solid rgb(var(--border-subtle-rgb)) !important;
+    color: rgb(var(--text-rgb)) !important;
 }
 
 .contact-page .form-control:focus {
-    background-color: rgba(0, 40, 60, 0.9) !important;
-    border-color: rgb(100, 100, 100) !important;
-    box-shadow: 0 0 6px rgba(255, 170, 34, 0.4);
-    color: rgb(230, 230, 230) !important;
+    background-color: rgba(var(--inset-rgb), 0.95) !important;
+    border-color: rgb(var(--border-rgb)) !important;
+    box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.4);
+    color: rgb(var(--text-rgb)) !important;
 }
 
 .contact-page .form-control::placeholder {
-    color: rgba(230, 230, 230, 0.5);
+    color: rgba(var(--text-rgb), 0.5);
 }
 
-/* ===== CV / resume iframe (cv.html) ===== */
+/* CV / resume iframe (cv.html) */
 .cv-page iframe {
-    border: 2px solid rgb(100, 100, 100);
+    border: 2px solid rgb(var(--border-rgb));
     background-color: #fff;
     box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
 }
 
-/* ===== Twitch embeds (twitch.html) ===== */
-.twitch-page .row > div {
-    margin-bottom: 24px;
+/* Twitch embeds (twitch.html) */
+.twitch-page .twitch-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 16px 0;
 }
 
-@media (min-width: 1200px) {
-    .twitch-page .row > div {
-        flex: 0 0 auto;
-        max-width: none;
+.twitch-page .twitch-grid > div {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.twitch-page .twitch-stream {
+    flex: 1 1 520px;
+    max-width: 620px;
+}
+
+.twitch-page .twitch-chat {
+    flex: 0 1 350px;
+    width: 100%;
+    max-width: 350px;
+}
+
+.twitch-page iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 0;
+}
+
+.twitch-page .twitch-stream iframe {
+    aspect-ratio: 620 / 378;
+}
+
+.twitch-page .twitch-chat iframe {
+    aspect-ratio: 350 / 500;
+}
+
+.twitch-page .twitch-link {
+    display: block;
+    max-width: 100%;
+    padding: 2px 0 4px;
+    font-size: 10px;
+}
+
+@media (max-width: 767.98px) {
+    .twitch-page .twitch-grid {
+        gap: 18px;
+        padding: 0;
+    }
+
+    .twitch-page .twitch-chat {
+        flex-basis: 100%;
+        max-width: 350px;
     }
 }
 
-/* ===== Game Buddy carousel (gamebuddy.html) ===== */
+/* Game Buddy carousel (gamebuddy.html) */
 .game-buddy-page .carousel-item img {
     max-height: 80vh;
     object-fit: contain;
@@ -279,7 +489,7 @@ pre, code {
 }
 
 .game-buddy-page .carousel-indicators li {
-    background-color: rgb(255, 170, 34);
+    background-color: rgb(var(--accent-rgb));
     opacity: 0.6;
 }
 
@@ -287,106 +497,60 @@ pre, code {
     opacity: 1;
 }
 
-/* ===== ETF allocator (etf.html) ===== */
+/* ETF allocator (etf.html) */
 .etf-page table.table {
-    background-color: rgba(0, 30, 50, 0.8);
-    border: 1px solid rgb(60, 60, 60);
-    color: rgb(230, 230, 230);
+    background-color: rgba(var(--inset-rgb), 0.8);
+    border: 1px solid rgb(var(--border-subtle-rgb));
+    color: rgb(var(--text-rgb));
 }
 
 .etf-page .table th {
-    color: rgb(255, 170, 34);
-    text-shadow: 0 0 3px rgba(255, 170, 34, 0.55);
+    color: rgb(var(--accent-rgb));
 }
 
 .etf-page input[type="text"] {
-    background-color: rgba(0, 30, 50, 0.8) !important;
-    border: 1px solid rgb(60, 60, 60) !important;
-    color: rgb(230, 230, 230) !important;
+    background-color: rgba(var(--inset-rgb), 0.8) !important;
+    border: 1px solid rgb(var(--border-subtle-rgb)) !important;
+    color: rgb(var(--text-rgb)) !important;
 }
 
 .etf-page input[type="text"]:focus {
-    box-shadow: 0 0 6px rgba(255, 170, 34, 0.4);
-    color: rgb(230, 230, 230) !important;
+    box-shadow: 0 0 6px rgba(var(--accent-rgb), 0.4);
+    color: rgb(var(--text-rgb)) !important;
+}
+
+.etf-page #availCapital {
+    width: 180px;
+    max-width: 100%;
 }
 
 .etf-page .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-top: 16px;
 }
 
-/* ===== Projects gallery cards (projects-grid-cards.html) =====
-   Force every card image into a 1:1 square and crop it to fill, so all
-   thumbnails line up in a uniform grid regardless of source aspect ratio. */
+.etf-page .btn-group .btn {
+    flex: 1 1 auto;
+    white-space: normal;
+}
+
+@media (max-width: 575.98px) {
+    .etf-page .btn-group {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .etf-page .btn-group .btn {
+        width: 100%;
+    }
+}
+
+/* Projects gallery cards (projects-grid-cards.html) */
 .projects-page .card-img-top {
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     object-position: center;
-}
-
-/* ===== LinkedIn render sections (linkedin.js) =====
-   About / Skills / Languages / Experience / Education / Certs.
-   Stays on the CRT/terminal palette: amber text on dark teal cards. */
-.li-section {
-    margin-bottom: 24px;
-}
-.li-section:last-child {
-    margin-bottom: 0;
-}
-.li-section > h4 {
-    margin-bottom: 14px;
-    color: rgb(255, 187, 68);
-    letter-spacing: 1px;
-    text-shadow: 0 0 6px rgba(255, 170, 34, 0.35);
-}
-.li-section > h4::before {
-    content: '> ';
-    color: rgba(255, 170, 34, 0.7);
-}
-.li-about-text {
-    color: rgb(235, 235, 235);
-    line-height: 1.6;
-}
-.li-about-text .li-about-para {
-    margin-bottom: 14px;
-}
-.li-about-text .li-about-para:last-child {
-    margin-bottom: 0;
-}
-/* Core stack line gets a subtle terminal-console treatment. */
-.li-about-text .li-about-para:last-child {
-    color: rgb(180, 220, 210);
-    border-left: 2px solid rgb(255, 170, 34);
-    padding: 6px 12px;
-    background: rgba(0, 50, 70, 0.35);
-}
-/* Skill categories and chips. */
-.li-skill-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-.li-skill-cat-title {
-    color: rgb(255, 200, 100);
-    margin-bottom: 10px;
-    font-weight: bold;
-}
-.li-chip-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-.li-chip {
-    display: inline-block;
-    padding: 4px 10px;
-    font-size: 0.85em;
-    color: rgb(255, 187, 120);
-    background: rgba(0, 60, 80, 0.55);
-    border: 1px solid rgba(255, 170, 34, 0.4);
-    border-radius: 3px;
-    transition: background 0.15s ease, border-color 0.15s ease;
-}
-.li-chip:hover {
-    background: rgba(255, 170, 34, 0.15);
-    border-color: rgb(255, 170, 34);
 }

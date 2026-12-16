@@ -8,13 +8,15 @@ A personal portfolio / presence site for **John Scales** (GitHub `JESIII`), a ba
 
 ## Visual identity / intended look
 
-The whole site is styled as a **returnd terminal / CRT monitor**:
+The whole site is styled as a **terminal**:
 
-- Dark teal background (`rgb(0, 42, 68)`) with glowing **amber/orange monospace text** (`rgb(255, 170, 34)`).
-- Fonts: `Abel` (fallback `monospace`) for body, `Lato` available too. Loaded from Google Fonts.
-- CRT effect layered over the page via CSS: slowly drifting horizontal scanlines (`body::after`, rolling-shutter style). No other CRT flicker, glitch, edge vignette/bulge, or signal jitter effects are used.
-- Terminal-window chrome (a title-bar strip with `john@jesiii: ~/portfolio`) on the landing page.
-- Buttons are dark teal with gray borders; links are white/gray with underline.
+- Color schemes are defined as RGB custom-property tokens in `main.css` (`:root` is the default green-black "Phosphor Black" scheme; `data-theme` on `<html>` supports `amber`, `green`, `green-black`, `green-charcoal`, `green-graphite`, `blue`, `plum`, `plum-black`, `plum-charcoal`, and `plum-graphite`).
+- Fonts: `JetBrains Mono` (weights 300/400/500, fallback `Courier New`/monospace) for body and the ASCII portrait; `Lato` available too. Loaded from Google Fonts.
+- No CRT overlay effects: scanlines, flicker, glitch, vignette/bulge, signal jitter, and text glow are intentionally removed.
+- Terminal-window chrome (a title-bar strip with `john@jesiii: ~/portfolio`) on the landing page, flush beneath the navbar.
+- Date-triggered seasonal effects: `birthday-confetti.js` (Sep 17, 15-second confetti shower) and `holiday-effects.js` (Dec 25 Christmas lights + ASCII nativity, Oct 31 translucent ghosts, Feb 14 beating hearts, Thanksgiving turkey crossing the bottom, Easter clickable egg that cracks into "He is risen!"). Animated effects are skipped when `prefers-reduced-motion` is set.
+- Cards and controls are square-cornered, flat terminal panes (no rounded corners or soft shadows), with boxed inner entries and square chips.
+- Buttons share the panel/title-bar palette with subtle borders; links are body-colored with underline and accent on hover.
 
 The vibe is intentionally nostalgic / hacker-terminal. Keep this aesthetic when improving CSS — don't modernize it into a clean light theme.
 
@@ -33,7 +35,7 @@ The vibe is intentionally nostalgic / hacker-terminal. Keep this aesthetic when 
 - **Navbar + footer are duplicated** on every page by hand. The navbar is also loaded dynamically via an include pattern: `<div data-include="/assets/components/navbar.html"></div>`, processed by `assets/js/include-components.js`. That script fetches the partial, injects it, and highlights the active nav link based on the current URL.
   - Because of this, editing the navbar means editing `assets/components/navbar.html` (the source of truth), not each page's copy.
 - **Pages share a common head** (fonts, bootstrap, main.css, Navigation-Clean.css) and a common footer block. `main.css` is now linked on all 9 pages (previously only index + projects-grid-cards), so every page carries the CRT/terminal theme. It's loaded before `Navigation-Clean.css`.
-- **Per-page `<main>` wrapper classes** drive page-specific styling in `main.css`: `.contact-page`, `.cv-page`, `.twitch-page`, `.game-buddy-page`, `.etf-page` (plus `.landing-page` and `.projects-page`; legacy `.lanidng-page` is also styled). Each page's content sits inside `<main class="page <classname>">`.
+- **Per-page `<main>` wrapper classes** drive page-specific styling in `main.css`: `.contact-page`, `.cv-page`, `.twitch-page`, `.game-buddy-page`, `.etf-page`, `.landing-page`, and `.projects-page`. Each page's content sits inside `<main class="page <classname>">`.
 - **Home page cards** are split across two `.home-columns` columns (About + Experience on the left; Skills, Education/Languages/Projects, Certifications, GitHub on the right). `linkedin.js` renders each section into any container with `data-li-sections="about,experience,..."`; if none exist it falls back to rendering everything into `#linkedin-render`.
 
 ## Pages
@@ -59,9 +61,9 @@ The vibe is intentionally nostalgic / hacker-terminal. Keep this aesthetic when 
 
 | File | Applies to | Role |
 | --- | --- | --- |
-| `main.css` | **Every page** (linked on all 9) | Core theme: background, amber text, CRT effects, cards, navbar, buttons, footer, scrollbars, selection. Also holds per-page styling for contact form, CV iframe, Twitch embeds, Game Buddy carousel, and ETF table via `.contact-page`, `.cv-page`, `.twitch-page`, `.game-buddy-page`, `.etf-page` wrapper classes on each page's `<main>`. |
-| `Navigation-Clean.css` | Every page (navbar partial) | Bootstrap navbar styling template (Bootswatch "clean" nav). Mostly dark-theme overrides live in `main.css`. |
-| `home-extras.css` | Home + Projects | GitHub/LinkedIn card grid layout, active-nav-link highlight. Uses the same teal theme as `main.css` (`rgba(0, 50, 80, 0.7)`). |
+| `main.css` | **Every page** (linked on all 9) | Core theme: color-scheme tokens, base layout, navbar/footer, typography, links, buttons, cards, code, scrollbars, selection, landing page, and per-page styles for contact, CV, Twitch, Game Buddy, ETF, and projects via wrapper classes on each `<main>`. |
+| `Navigation-Clean.css` | Every page (navbar partial) | Bootstrap navbar styling template (Bootswatch "clean" nav). Theme overrides live in `main.css`. |
+| `home-extras.css` | Home + Projects | Home-only layout and components: two-column card grid, LinkedIn-rendered sections/chips, and compact GitHub repo cards. All colors come from `main.css` tokens. |
 | `aswilanga.css` | aswilanga project page | Game canvas + node/link styling. Has student-assignment header comments. |
 | `langtonsant.css` | langtonsant project page | Canvas/body styling. Has student-assignment header comments. |
 
@@ -78,7 +80,8 @@ assets/
   fonts/            # ionicons webfont files ONLY (.eot/.svg/.ttf/.woff) — no CSS here now
   img/              # site images (avatar, logos, screenshots, icons)
   js/               # application JS: github.js, linkedin.js, etf.js, theme.js,
-                      include-components.js, aswilanga.js, langtonsant.js
+                      include-components.js, birthday-confetti.js, holiday-effects.js,
+                      aswilanga.js, langtonsant.js
   js/vendor/        # third-party libs: jquery.min.js, smart-forms.min.js
 ```
 

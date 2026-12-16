@@ -9,10 +9,10 @@
     <link rel="icon" type="image/png" sizes="256x256" href="assets/img/unnamed.png">
     <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,400,700">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Abel">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap">
     <link rel="stylesheet" href="assets/css/ionicons.min.css">
-    <link rel="stylesheet" href="assets/css/main.css?v=20261216d">
-    <link rel="stylesheet" href="assets/css/home-extras.css?v=20261216a">
+    <link rel="stylesheet" href="assets/css/main.css?v=20261216l">
+    <link rel="stylesheet" href="assets/css/home-extras.css?v=20261216l">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pikaday/1.6.1/css/pikaday.min.css">
     <link rel="stylesheet" href="assets/css/Navigation-Clean.css">
 
@@ -72,7 +72,7 @@
                 .:-=++*****++=-:.
 </pre>
                 <div class="about-me">
-                    <p class="text-monospace" style="font-size: 18px; stroke: rgb(10,10,10);">Hi, I'm John, a <script>document.write(getAge(new Date(1997, 8, 17)));</script> year old software engineer from SoCal. I am currently a backend software engineer working with .NET, SQL Server, Redis, Cosmos, SignalR, and AI.</p></div>
+                    <p class="text-monospace" style="font-size: 18px;">Hi, I'm John, a <script>document.write(getAge(new Date(1997, 8, 17)) + " year old" + (new Date().getMonth() === 8 && new Date().getDate() === 17 ? " (It's my bday!)" : ""));</script> software engineer from SoCal. I am currently a backend software engineer working with .NET, SQL Server, Redis, Cosmos, SignalR, and AI. I got my start self-taught in PLC and HMI programming before moving into full-stack development and specializing in .NET backend architecture. Outside of work I'm a hardware enthusiast — self-hosting LLMs and Immich at home, programming ESP32 microcontrollers, and currently leveling up in applied AI.</p></div>
             </div>
         </section>
         <section class="text-monospace portfolio-block" id="external-data">
@@ -140,6 +140,8 @@
     <script src="assets/js/theme.js"></script>
     <script src="/assets/js/include-components.js"></script>
 
+    <script src="assets/js/birthday-confetti.js?v=20261216b"></script>
+    <script src="assets/js/holiday-effects.js?v=20261216d"></script>
 </body>
 
 </html>

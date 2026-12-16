@@ -9,17 +9,25 @@
     <link rel="icon" type="image/png" sizes="256x256" href="assets/img/unnamed.png">
     <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,400,700">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Abel">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap">
     <link rel="stylesheet" href="assets/css/ionicons.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pikaday/1.6.1/css/pikaday.min.css">
-    <link rel="stylesheet" href="assets/css/main.css?v=20261216d">
+    <link rel="stylesheet" href="assets/css/main.css?v=20261216l">
     <link rel="stylesheet" href="assets/css/Navigation-Clean.css">
 </head>
 
 <body>
     <div data-include="/assets/components/navbar.html"></div>
     <main class="page twitch-page">
-        <div class="row d-xl-flex justify-content-xl-center align-items-xl-center" style="padding: 30px;"><div><iframe src="https://player.twitch.tv/?channel=zirjohn" frameborder="0" allowfullscreen="true" scrolling="no" height="378" width="620"></iframe><a href="https://www.twitch.tv/zirjohn?tt_content=text_link&tt_medium=live_embed" style="padding:2px 0px 4px; display:block; width:345px; font-weight:normal; font-size:10px; text-decoration:underline;">Watch live video from ZirJohn on www.twitch.tv</a></div><div><iframe src="https://www.twitch.tv/embed/zirjohn/chat" frameborder="0" scrolling="no" height="500" width="350"></iframe></div></div>
+        <div class="twitch-grid">
+            <div class="twitch-stream">
+                <iframe src="https://player.twitch.tv/?channel=zirjohn" frameborder="0" allowfullscreen="true" scrolling="no" title="Twitch stream"></iframe>
+                <a class="twitch-link" href="https://www.twitch.tv/zirjohn?tt_content=text_link&tt_medium=live_embed">Watch live video from ZirJohn on www.twitch.tv</a>
+            </div>
+            <div class="twitch-chat">
+                <iframe src="https://www.twitch.tv/embed/zirjohn/chat" frameborder="0" scrolling="no" title="Twitch chat"></iframe>
+            </div>
+        </div>
     </main>
     <footer class="page-footer">
         <div class="container">
@@ -36,6 +44,8 @@
     <script src="assets/js/langtonsant.js"></script>
     <script src="assets/js/theme.js"></script>
     <script src="/assets/js/include-components.js"></script>
+    <script src="assets/js/birthday-confetti.js?v=20261216b"></script>
+    <script src="assets/js/holiday-effects.js?v=20261216d"></script>
 </body>
 
 </html>

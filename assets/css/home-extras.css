@@ -1,64 +1,195 @@
-/* assets/css/home-extras.css - small styles for GitHub & LinkedIn sections */
+/* ============================================================
+   Home page cards, LinkedIn renderer & GitHub repo grid
+   Uses the color tokens defined in main.css.
+   ============================================================ */
 
-#external-data .card { background-color: rgba(0, 50, 80, 0.7) !important; }
-
-/* Home page two-column card layout: each column stacks its own cards so the
-   long Experience card can sit beside several shorter right-hand cards
-   (skills, education, certifications, GitHub) without stretching either side. */
+/* ---------- Two-column card layout ---------- */
 .home-columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  align-items: start;
-}
-.home-column {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  min-width: 0;
-}
-@media (max-width: 767.98px) {
-  .home-columns {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.repo-grid { display:block; }
-.home-column .card-title::before {
-  content: '> ';
-  color: rgba(255, 170, 34, 0.7);
-}
-.repo-list { display:flex; flex-direction:column; gap:8px; }
-.repo-card { margin-bottom:0 !important; }
-.repo-card .card-body { padding:9px 11px; }
-.repo-card h5 { font-size:1rem; margin:0 0 4px 0; }
-.repo-meta { color: #9aa; font-size: 0.78rem; margin-top:4px; }
-.repo-desc { color: #c8d0d2; font-size:0.85rem; margin:0 0 4px 0; }
-.repo-lang { margin-right:8px; padding:2px 6px; border-radius:4px; background:rgba(255,170,34,0.12); color: rgb(255, 170, 34); }
-.repo-stars { margin-right:8px; }
-
-/* LinkedIn rendered items */
-.li-section { margin-bottom: 12px; }
-.li-item .card-body { padding:10px; }
-.li-item h5 { margin:0 0 6px 0; }
-.li-item .muted { color: #9aa; font-size:0.9rem; margin-bottom:6px; }
-.li-highlights { margin:6px 0 0 0; padding-left:18px; }
-.li-highlights li { margin-bottom:4px; }
-
-@media (min-width:768px){
-  /* Compact two-column repo grid keeps the GitHub card close in height to
-     the Experience column beside it. */
-  .repo-list {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
 }
 
-/* Navbar active and hover styles */
-.nav-link.active-page {
-  font-weight: 700; /* bold for active page */
+.home-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
 }
-.nav-link.text-monospace:hover {
-  text-decoration: underline;
+
+@media (max-width: 767.98px) {
+    .home-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.home-column > .card.bg-dark {
+    background-color: rgba(var(--panel-rgb), 0.72) !important;
+    border: 1px solid rgb(var(--border-rgb)) !important;
+}
+
+.home-column .card-title::before {
+    content: '> ';
+    color: rgba(var(--accent-rgb), 0.7);
+}
+
+/* ---------- GitHub repositories ---------- */
+.repo-grid {
+    display: block;
+}
+
+.repo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+@media (min-width: 768px) {
+    .repo-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+}
+
+.repo-card.card.bg-dark {
+    margin-bottom: 0 !important;
+    background-color: rgba(var(--inset-rgb), 0.55) !important;
+    border: 1px solid rgb(var(--border-subtle-rgb)) !important;
+}
+
+.repo-card .card-body {
+    padding: 9px 11px;
+}
+
+.repo-card h5 {
+    font-size: 1rem;
+    margin: 0 0 4px;
+}
+
+.repo-meta {
+    color: rgb(var(--muted-rgb));
+    font-size: 0.78rem;
+    margin-top: 4px;
+}
+
+.repo-desc {
+    color: rgba(var(--text-rgb), 0.82);
+    font-size: 0.85rem;
+    margin: 0 0 4px;
+}
+
+.repo-lang {
+    margin-right: 8px;
+    padding: 2px 6px;
+    background: rgba(var(--accent-rgb), 0.12);
+    color: rgb(var(--accent-rgb));
+}
+
+.repo-stars {
+    margin-right: 8px;
+}
+
+/* ---------- LinkedIn rendered sections ---------- */
+.li-section {
+    margin-bottom: 12px;
+}
+
+.li-section:last-child {
+    margin-bottom: 0;
+}
+
+.li-section > h4 {
+    margin-bottom: 14px;
+    color: rgb(var(--accent-rgb));
+    letter-spacing: 1px;
+}
+
+.li-section > h4::before {
+    content: '> ';
+    color: rgba(var(--accent-rgb), 0.7);
+}
+
+.li-about-text {
+    color: rgba(var(--text-rgb), 0.95);
+    line-height: 1.6;
+}
+
+.li-about-text .li-about-para {
+    margin-bottom: 14px;
+}
+
+.li-about-text .li-about-para:last-child {
+    margin-bottom: 0;
+    color: rgb(var(--accent-console-rgb));
+    border-left: 2px solid rgb(var(--accent-rgb));
+    padding: 6px 12px;
+    background: rgba(var(--panel-rgb), 0.35);
+}
+
+.li-skill-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.li-skill-cat-title {
+    color: rgb(var(--accent-rgb));
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.li-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.li-chip {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 0.85em;
+    color: rgb(var(--accent-rgb));
+    background: rgba(var(--chip-rgb), 0.6);
+    border: 1px solid rgba(var(--accent-rgb), 0.4);
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.li-chip:hover {
+    background: rgba(var(--accent-rgb), 0.15);
+    border-color: rgb(var(--accent-rgb));
+}
+
+.li-item.card.bg-dark {
+    background-color: rgba(var(--inset-rgb), 0.55) !important;
+    border: 1px solid rgb(var(--border-subtle-rgb)) !important;
+    margin-bottom: 8px !important;
+}
+
+.li-item.card.bg-dark:last-child {
+    margin-bottom: 0 !important;
+}
+
+.li-item .card-body {
+    padding: 9px 11px;
+}
+
+.li-item h5 {
+    margin: 0 0 6px;
+}
+
+.li-item .muted {
+    color: rgb(var(--muted-rgb));
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
+.li-highlights {
+    margin: 6px 0 0;
+    padding-left: 18px;
+}
+
+.li-highlights li {
+    margin-bottom: 4px;
 }
