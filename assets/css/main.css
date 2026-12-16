@@ -111,9 +111,9 @@ body::after {
     width: max-content;
     max-width: 100%;
     margin: 0 auto 24px;
-    padding: 10px 14px;
-    background-color: rgba(0, 30, 50, 0.35);
-    border: 1px solid rgba(100, 100, 100, 0.5);
+    padding: 0;
+    background: none;
+    border: none;
     color: rgb(255, 170, 34);
     font-family: 'Courier New', Courier, monospace;
     font-size: clamp(7px, 1.6vw, 8px);
