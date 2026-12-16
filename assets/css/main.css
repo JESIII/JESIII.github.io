@@ -16,58 +16,24 @@ body {
     font-family: 'Abel', monospace;
 }
 
-/* ===== CRT Brightness Flicker =====
-   A transparent black overlay that briefly fades in (~5% every ~5s).
-   Uses opacity (GPU-composited) instead of a filter on <html>, so it
-   does NOT create a containing block for the fixed CRT layers — which
-   would otherwise let them paint over the navbar and cause an
-   edge-seam flicker (the gray bar at the bottom of the screen). */
+/* Guard against a stale cached copy of the old flicker overlay element. */
 .crt-flicker {
-    position: fixed;
-    inset: 0;
-    z-index: 9997;
-    pointer-events: none;
-    background: #000;
-    opacity: 0;
-    animation: crt-brightness-flicker 5s ease-in-out infinite;
-}
-
-@keyframes crt-brightness-flicker {
-    0%, 86%, 100% { opacity: 0; }
-    90%           { opacity: 0.05; }
-    94%           { opacity: 0; }
-}
-
-/* ===== CRT Screen Bulge / Curvature =====
-   Translucent "glass" vignette: radial gradient darkens the edges and the
-   inset shadow pushes the rim back (the bowl). Layered above content but
-   pointer-events none so it never blocks clicks. (Note: the page-warp
-   barrel distortion was removed — this is the static glass effect only.) */
-body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 9998;
-    pointer-events: none;
-    background:
-        radial-gradient(
-            ellipse 100% 100% at center,
-            rgba(0, 0, 0, 0) 55%,
-            rgba(0, 0, 0, 0.40) 84%,
-            rgba(0, 0, 0, 0.65) 100%
-        );
-    box-shadow:
-        inset 0 0 160px rgba(0, 0, 0, 0.7),
-        inset 0 0 60px rgba(0, 0, 0, 0.5);
+    display: none !important;
+    animation: none !important;
+    opacity: 0 !important;
 }
 
 /* ===== CRT Scanlines =====
-   Static horizontal lines, slightly darker than the background.
-   Overlaid on top of content (above the bowl). */
+   Horizontal lines that drift slowly downward like a rolling shutter /
+   vertical-sync crawl. One 4px cycle takes 7s, so the movement is slow
+   and continuous. Overlaid on top of content. */
 body::after {
     content: '';
     position: fixed;
-    inset: 0;
+    top: -4px;
+    right: 0;
+    bottom: 0;
+    left: 0;
     z-index: 9999;
     pointer-events: none;
     background: linear-gradient(
@@ -75,16 +41,21 @@ body::after {
         rgba(0, 0, 0, 0) 50%,
         rgba(0, 0, 0, 0.22) 50%
     );
-    background-size: 100% 3px;
+    background-size: 100% 4px;
+    animation: crt-scanline-scroll 7s linear infinite;
+}
+
+@keyframes crt-scanline-scroll {
+    from { transform: translateY(0); }
+    to   { transform: translateY(4px); }
 }
 
 /* ===== Main content: full-width, left-justified like a terminal ===== */
 
-@keyframes crt-jitter {
-    0%, 100% { transform: translateX(0); }
-    25%      { transform: translateX(-0.5px); }
-    50%      { transform: translateX(0.4px); }
-    75%      { transform: translateX(-0.3px); }
+@media (prefers-reduced-motion: reduce) {
+    body::after {
+        animation: none;
+    }
 }
 
 /* ===== CRT Bloom / Phosphor Glow =====
@@ -127,19 +98,19 @@ body::after {
     text-align: left;
 }
 
-/* Landing page keeps its own signal-jitter animation */
-.page.lanidng-page {
-    animation: crt-jitter 4s ease-in-out infinite;
-}
-
 /* Terminal window chrome — top title/menubar strip (landing only) */
+.page.landing-page::before,
 .page.lanidng-page::before {
-    content: '';
+    content: 'john@jesiii: ~/portfolio';
     display: block;
     background-color: rgb(20, 60, 90);
     border-bottom: 1px solid rgb(100, 100, 100);
-    padding: 4px 8px;
-    margin: -20px -24px 20px;
+    padding: 4px 10px;
+    margin: -24px -28px 20px;
+    color: rgb(180, 220, 210);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-shadow: 0 0 4px rgba(255, 170, 34, 0.3);
 }
 
 /* ===== Headings ===== */
@@ -312,4 +283,71 @@ pre, code {
     aspect-ratio: 1 / 1;
     object-fit: cover;
     object-position: center;
+}
+
+/* ===== LinkedIn render sections (linkedin.js) =====
+   About / Skills / Languages / Experience / Education / Certs.
+   Stays on the CRT/terminal palette: amber text on dark teal cards. */
+.li-section {
+    margin-bottom: 24px;
+}
+.li-section:last-child {
+    margin-bottom: 0;
+}
+.li-section > h4 {
+    margin-bottom: 14px;
+    color: rgb(255, 187, 68);
+    letter-spacing: 1px;
+    text-shadow: 0 0 6px rgba(255, 170, 34, 0.35);
+}
+.li-section > h4::before {
+    content: '> ';
+    color: rgba(255, 170, 34, 0.7);
+}
+.li-about-text {
+    color: rgb(235, 235, 235);
+    line-height: 1.6;
+}
+.li-about-text .li-about-para {
+    margin-bottom: 14px;
+}
+.li-about-text .li-about-para:last-child {
+    margin-bottom: 0;
+}
+/* Core stack line gets a subtle terminal-console treatment. */
+.li-about-text .li-about-para:last-child {
+    color: rgb(180, 220, 210);
+    border-left: 2px solid rgb(255, 170, 34);
+    padding: 6px 12px;
+    background: rgba(0, 50, 70, 0.35);
+}
+/* Skill categories and chips. */
+.li-skill-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.li-skill-cat-title {
+    color: rgb(255, 200, 100);
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+.li-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.li-chip {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 0.85em;
+    color: rgb(255, 187, 120);
+    background: rgba(0, 60, 80, 0.55);
+    border: 1px solid rgba(255, 170, 34, 0.4);
+    border-radius: 3px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+.li-chip:hover {
+    background: rgba(255, 170, 34, 0.15);
+    border-color: rgb(255, 170, 34);
 }

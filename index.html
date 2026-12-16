@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
@@ -11,8 +11,8 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,400,700">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Abel">
     <link rel="stylesheet" href="assets/css/ionicons.min.css">
-    <link rel="stylesheet" href="assets/css/main.css">
-    <link rel="stylesheet" href="assets/css/home-extras.css">
+    <link rel="stylesheet" href="assets/css/main.css?v=20261215b">
+    <link rel="stylesheet" href="assets/css/home-extras.css?v=20261215b">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pikaday/1.6.1/css/pikaday.min.css">
     <link rel="stylesheet" href="assets/css/Navigation-Clean.css">
 
@@ -29,9 +29,8 @@
     </script>
 </head>
 <body>
-    <div class="crt-flicker" aria-hidden="true"></div>
     <div data-include="/assets/components/navbar.html"></div>
-    <main class="page lanidng-page">
+    <main class="page landing-page">
         <section class="portfolio-block block-intro">
             <div class="container">
                 <div class="avatar" style="background-image: url(&quot;assets/img/Zirjohn.png&quot;);"></div>
@@ -41,19 +40,39 @@
         </section>
         <section class="text-monospace portfolio-block" id="external-data">
             <div class="container">
-                <div class="row">
-                    <div class="col-md-6" id="linkedin-column">
-                        <div class="card bg-dark text-light border-0 mb-3">
+                <div class="home-columns">
+                    <div class="home-column" id="linkedin-column">
+                        <div class="card bg-dark text-light border-0">
                             <div class="card-body">
-                                <div id="linkedin-render" class="mt-3"></div>
+                                <h3 class="card-title text-monospace">About</h3>
+                                <div id="linkedin-render" data-li-sections="about"></div>
+                            </div>
+                        </div>
+                        <div class="card bg-dark text-light border-0">
+                            <div class="card-body">
+                                <div id="linkedin-experience" data-li-sections="experience"></div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-6" id="github-column">
-                        <div class="card bg-dark text-light border-0 mb-3">
+                    <div class="home-column" id="linkedin-details-column">
+                        <div class="card bg-dark text-light border-0">
+                            <div class="card-body">
+                                <div id="linkedin-skills" data-li-sections="skills"></div>
+                            </div>
+                        </div>
+                        <div class="card bg-dark text-light border-0">
+                            <div class="card-body">
+                                <div id="linkedin-education" data-li-sections="education,languages,projects"></div>
+                            </div>
+                        </div>
+                        <div class="card bg-dark text-light border-0">
+                            <div class="card-body">
+                                <div id="linkedin-certs" data-li-sections="certifications"></div>
+                            </div>
+                        </div>
+                        <div class="card bg-dark text-light border-0" id="github-column">
                             <div class="card-body">
                                 <h3 class="card-title text-monospace">GitHub Repositories</h3>
-                                </div>
                                 <div id="github-repos" class="repo-grid"></div>
                             </div>
                         </div>
@@ -69,7 +88,7 @@
     <footer class="page-footer">
         <div class="container">
             <div class="links"><a class="text-monospace" href="https://www.linkedin.com/in/john-scales/" target="_blank" rel="noopener">LinkedIn</a><a class="text-monospace" href="contact.html">Contact me</a><a class="text-monospace" href="projects-grid-cards.html">Projects</a></div>
-            <div class="social-icons"><a href="https://github.com/JESIII"><i class="icon ion-social-github"></i></a><a href="https://www.linkedin.com/in/john-scales/"><i class="icon ion-social-linkedin"></i></a></div>
+            <div class="social-icons"><a href="https://github.com/JESIIII"><i class="icon ion-social-github"></i></a><a href="https://www.linkedin.com/in/john-scales/"><i class="icon ion-social-linkedin"></i></a></div>
         </div>
     </footer>
     <script src="assets/js/vendor/jquery.min.js"></script>
@@ -78,12 +97,13 @@
     <script src="assets/js/aswilanga.js"></script>
     <script src="assets/js/etf.js"></script>
     <script src="assets/js/github.js"></script>
-    <script src="assets/js/linkedin.js"></script>
+    <script src="assets/js/linkedin.js?v=20261215b"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pikaday/1.6.1/pikaday.min.js"></script>
     <script src="assets/js/langtonsant.js"></script>
     <script src="assets/js/theme.js"></script>
     <script src="/assets/js/include-components.js"></script>
 
+    <script src="assets/js/terminal-fx.js?v=20261215b"></script>
 </body>
 
 </html>

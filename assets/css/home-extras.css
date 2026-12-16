@@ -1,11 +1,39 @@
 /* assets/css/home-extras.css - small styles for GitHub & LinkedIn sections */
 
 #external-data .card { background-color: rgba(0, 50, 80, 0.7) !important; }
+
+/* Home page two-column card layout: each column stacks its own cards so the
+   long Experience card can sit beside several shorter right-hand cards
+   (skills, education, certifications, GitHub) without stretching either side. */
+.home-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.home-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+@media (max-width: 767.98px) {
+  .home-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .repo-grid { display:block; }
-.repo-list { display:flex; flex-direction:column; gap:10px; }
-.repo-card .card-body { padding:14px; }
-.repo-meta { color: #9aa; font-size: 0.9rem; margin-top:6px; }
-.repo-desc { color: #c8d0d2; font-size:0.95rem; }
+.home-column .card-title::before {
+  content: '> ';
+  color: rgba(255, 170, 34, 0.7);
+}
+.repo-list { display:flex; flex-direction:column; gap:8px; }
+.repo-card { margin-bottom:0 !important; }
+.repo-card .card-body { padding:9px 11px; }
+.repo-card h5 { font-size:1rem; margin:0 0 4px 0; }
+.repo-meta { color: #9aa; font-size: 0.78rem; margin-top:4px; }
+.repo-desc { color: #c8d0d2; font-size:0.85rem; margin:0 0 4px 0; }
 .repo-lang { margin-right:8px; padding:2px 6px; border-radius:4px; background:rgba(255,170,34,0.12); color: rgb(255, 170, 34); }
 .repo-stars { margin-right:8px; }
 
@@ -18,7 +46,13 @@
 .li-highlights li { margin-bottom:4px; }
 
 @media (min-width:768px){
-  .repo-list { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+  /* Compact two-column repo grid keeps the GitHub card close in height to
+     the Experience column beside it. */
+  .repo-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
 }
 
 /* Navbar active and hover styles */

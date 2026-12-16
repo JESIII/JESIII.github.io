@@ -12,9 +12,9 @@ The whole site is styled as a **returnd terminal / CRT monitor**:
 
 - Dark teal background (`rgb(0, 42, 68)`) with glowing **amber/orange monospace text** (`rgb(255, 170, 34)`).
 - Fonts: `Abel` (fallback `monospace`) for body, `Lato` available too. Loaded from Google Fonts.
-- CRT effects layered over the page via CSS: a subtle brightness flicker, a barrel/vignette darkening at the edges (`body::before`), and horizontal scanlines (`body::after`).
-- A faint horizontal "signal jitter" animation on the main content block.
-- Terminal-window chrome (a title-bar strip) on the landing page.
+- CRT effect layered over the page via CSS: slowly drifting horizontal scanlines (`body::after`, rolling-shutter style). Flicker, glitch, edge vignette/bulge, and signal jitter are intentionally not used.
+- Terminal-window chrome (a title-bar strip with `john@jesiii: ~/portfolio`) on the landing page.
+- Small sound effects via `assets/js/terminal-fx.js`: a mouse click on click and a floppy-disk insertion on page load (falls back to the first interaction when browsers block autoplay).
 - Buttons are dark teal with gray borders; links are white/gray with underline.
 
 The vibe is intentionally nostalgic / hacker-terminal. Keep this aesthetic when improving CSS — don't modernize it into a clean light theme.
@@ -34,13 +34,14 @@ The vibe is intentionally nostalgic / hacker-terminal. Keep this aesthetic when 
 - **Navbar + footer are duplicated** on every page by hand. The navbar is also loaded dynamically via an include pattern: `<div data-include="/assets/components/navbar.html"></div>`, processed by `assets/js/include-components.js`. That script fetches the partial, injects it, and highlights the active nav link based on the current URL.
   - Because of this, editing the navbar means editing `assets/components/navbar.html` (the source of truth), not each page's copy.
 - **Pages share a common head** (fonts, bootstrap, main.css, Navigation-Clean.css) and a common footer block. `main.css` is now linked on all 9 pages (previously only index + projects-grid-cards), so every page carries the CRT/terminal theme. It's loaded before `Navigation-Clean.css`.
-- **Per-page `<main>` wrapper classes** drive page-specific styling in `main.css`: `.contact-page`, `.cv-page`, `.twitch-page`, `.game-buddy-page`, `.etf-page` (plus `.lanidng-page` and `.projects-page`). Each page's content sits inside `<main class="page <classname>">`.
+- **Per-page `<main>` wrapper classes** drive page-specific styling in `main.css`: `.contact-page`, `.cv-page`, `.twitch-page`, `.game-buddy-page`, `.etf-page` (plus `.landing-page` and `.projects-page`; legacy `.lanidng-page` is also styled). Each page's content sits inside `<main class="page <classname>">`.
+- **Home page cards** are split across two `.home-columns` columns (About + Experience on the left; Skills, Education/Languages/Projects, Certifications, GitHub on the right). `linkedin.js` renders each section into any container with `data-li-sections="about,experience,..."`; if none exist it falls back to rendering everything into `#linkedin-render`.
 
 ## Pages
 
 | File | Purpose | Notes |
 | --- | --- | --- |
-| `index.html` | Home / landing | Intro blurb with dynamic age via `getAge()`, LinkedIn section, GitHub repos grid (JS-rendered). Loads `main.css` + `home-extras.css`. |
+| `index.html` | Home / landing | Intro blurb with dynamic age via `getAge()`, LinkedIn sections split into balanced cards (`data-li-sections`), GitHub repos grid (JS-rendered). Loads `main.css` + `home-extras.css`. |
 | `projects-grid-cards.html` | Projects gallery | **OUT OF SCOPE for CSS work** — do not modify. Card grid linking to project pages. |
 | `contact.html` | Contact form | Smart-Forms contact page. |
 | `cv.html` | Resume | Embeds `files/resume.pdf` in an iframe. |
@@ -69,6 +70,7 @@ The vibe is intentionally nostalgic / hacker-terminal. Keep this aesthetic when 
 
 ```
 assets/
+  audio/            # synthesized WAV sound effects: mouse-click.wav, floppy-insert.wav
   bootstrap/        # vendored Bootstrap 4 CSS + JS (unchanged)
   components/       # navbar.html (dynamic nav partial)
   css/              # all stylesheets:
@@ -78,7 +80,8 @@ assets/
   fonts/            # ionicons webfont files ONLY (.eot/.svg/.ttf/.woff) — no CSS here now
   img/              # site images (avatar, logos, screenshots, icons)
   js/               # application JS: github.js, linkedin.js, etf.js, theme.js,
-                      include-components.js, aswilanga.js, langtonsant.js
+                      include-components.js, terminal-fx.js, aswilanga.js,
+                      langtonsant.js
   js/vendor/        # third-party libs: jquery.min.js, smart-forms.min.js
 ```
 

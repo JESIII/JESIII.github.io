@@ -1,5 +1,19 @@
 {
+  "about": "Software Engineer II at Thomson Reuters with 15+ years of experience building reliable, maintainable web applications. I started self-taught in PLC and HMI programming — writing ladder logic for acid leach systems, spray booths, and pharmaceutical water systems — before moving into full-stack development and specializing in .NET backend architecture.\n\nAt Thomson Reuters I've led backend development on .NET Core 3.1 to .NET 6 to .NET 8, modernized legacy Visual Basic and C# WPF applications into clean APIs integrated with React front ends, implemented Redis caching and Azure Cosmos DB to keep performance solid in multi-agent environments, and migrated IIS apps to Azure App Services with Key Vault. I've also used LLMs to automate genuinely tedious processes — tax-form organization and duplicate detection — that previously required significant manual review.\n\nOutside of work I'm a hardware enthusiast: self-hosting infrastructure at home (LLMs, immich) and programming ESP32 microcontrollers to control things around the house. Currently leveling up in machine learning and applied AI.\n\nCore stack: C#, .NET 6/8, T-SQL, Python | Azure (App Services, Cosmos DB, Redis Cache, Key Vault, DevOps) | SQL Server, Dapper, SignalR | Serilog / Application Insights",
   "experience": [
+    {
+      "title": "Software Engineer II",
+      "companyName": "Thomson Reuters",
+      "startDate": "2026-09",
+      "endDate": "Present",
+      "location": "United States",
+      "summary": "Software Engineer II — .NET backend & cloud architecture; focused on scalable APIs, Azure, and applying LLMs to automate tedious enterprise workflows.",
+      "highlights": [
+        "Promoted to Software Engineer II, taking on more architecture and leadership on backend systems that serve enterprise users.",
+        "Apply large language models to automate genuinely tedious processes — tax-form organization, duplicate detection, and internal tooling — that previously required hours of manual review.",
+        "Continue modernizing the stack on .NET 6/8 on Azure (App Services, Cosmos DB, Redis Cache, Key Vault) and shipping CI/CD via Azure DevOps and GitHub."
+      ]
+    },
     {
       "title": "Software Engineer",
       "companyName": "Thomson Reuters",
@@ -64,14 +78,40 @@
         "Design, programmed, and deployed PLC and HMI programs. Experience designing programs for: Acid Leach Systems, Automobile Spray Booths, Dredge Controls, and Pharmaceutical Water Systems.",
         "Communicated with customers over the phone, email, and in person to do discovery and planning for projects. Had to travel to on-site locations to upload/download programs, make updates, backup files, and take notes on the hardware."
       ]
+    },
+    {
+      "title": "Server",
+      "companyName": "Oakmont Senior Living",
+      "startDate": "2016-12",
+      "endDate": "2017-04",
+      "location": "United States",
+      "summary": "",
+      "highlights": [
+        "Waiting & bussing tables, setting up tables before and after service, and food handling.",
+        "Communication skills, teamwork, and customer service required.",
+        "Memorized names of 80 residents.",
+        "Hard work, constantly busy."
+      ]
     }
   ],
   "education": [
     {
       "schoolName": "California State University, Fullerton",
-      "degree": "B.S. Computer Science",
+      "degree": "B.S.",
       "fieldOfStudy": "Computer Science",
       "description": "Coursework in algorithms, systems programming, and software engineering."
+    },
+    {
+      "schoolName": "Mt. San Antonio College",
+      "degree": "Computer Science Coursework",
+      "fieldOfStudy": "Computer Science",
+      "description": ""
+    },
+    {
+      "schoolName": "Rio Hondo College",
+      "degree": "A.S.",
+      "fieldOfStudy": "General Studies (Science & Mathematics)",
+      "description": ""
     }
   ],
   "certifications": [
@@ -161,6 +201,38 @@
       "name": "Personal Portfolio",
       "description": "This website and portfolio.",
       "url": "https://jesiii.github.io"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages & Frameworks",
+      "items": ["C#", "C++", ".NET Core", ".NET Framework", "Python", "JavaScript", "Java", "PHP", "Kotlin", "Swift", "T-SQL", "SQL", "ASP.NET", "WPF", "MIPS Assembly", "x86 Assembly", "Assembly Language"]
+    },
+    {
+      "category": "Cloud, Data & DevOps",
+      "items": ["Azure (App Services, Cosmos DB, Redis Cache, Key Vault, DevOps)", "Microsoft SQL Server", "Application Insights", "Serilog", "SignalR", "Dapper", "Git", "GitHub", "Azure DevOps", "Bootstrap", "Node.js", "MySQL", "HTML", "Cascading Style Sheets"]
+    },
+    {
+      "category": "Tools & Productivity",
+      "items": ["Microsoft Excel", "Microsoft Office", "Microsoft Word", "PowerPoint", "Windows", "Computer Hardware", "Android", "Android Studio", "Android Development", "Mobile Application Development", "Customer Service", "Sales"]
+    },
+    {
+      "category": "Methodologies",
+      "items": ["Agile", "Scrum", "Software Architecture", "Object-Oriented Programming", "Strategic Planning", "Project Management", "Leadership", "Management", "Software Development"]
+    },
+    {
+      "category": "Embedded & Systems",
+      "items": ["PLC Ladder Logic", "Linux", "Shell Scripting", "Bash"]
+    },
+    {
+      "category": "Creative & Multimedia",
+      "items": ["3D Modeling", "Adobe Lightroom", "Adobe Photoshop", "Adobe Premiere Pro", "After Effects", "Autodesk Maya", "Autodesk Software", "DaVinci Resolve", "PowerDirector", "Painting", "Photography", "Video Editing", "Video Games", "Unity", "Unreal Engine 4", "ZBrush"]
+    }
+  ],
+  "languages": [
+    {
+      "language": "English",
+      "proficiency": "Native or Bilingual"
     }
   ]
 }
