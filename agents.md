@@ -41,7 +41,7 @@ The vibe is intentionally nostalgic / hacker-terminal. Keep this aesthetic when 
 
 | File | Purpose | Notes |
 | --- | --- | --- |
-| `index.html` | Home / landing | Intro blurb with dynamic age via `getAge()`, LinkedIn sections split into balanced cards (`data-li-sections`), GitHub repos grid (JS-rendered). Loads `main.css` + `home-extras.css`. |
+| `index.html` | Home / landing | ASCII portrait avatar, intro blurb with dynamic age via `getAge()`, LinkedIn sections split into balanced cards (`data-li-sections`), GitHub repos grid (JS-rendered). Loads `main.css` + `home-extras.css`. |
 | `projects-grid-cards.html` | Projects gallery | **OUT OF SCOPE for CSS work** — do not modify. Card grid linking to project pages. |
 | `contact.html` | Contact form | Smart-Forms contact page. |
 | `cv.html` | Resume | Embeds `files/resume.pdf` in an iframe. |

@@ -105,6 +105,27 @@ body::after {
     text-shadow: 0 0 4px rgba(255, 170, 34, 0.3);
 }
 
+/* ===== Landing ASCII portrait ===== */
+.ascii-avatar {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto 24px;
+    padding: 10px 14px;
+    background-color: rgba(0, 30, 50, 0.35);
+    border: 1px solid rgba(100, 100, 100, 0.5);
+    color: rgb(255, 170, 34);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: clamp(7px, 1.6vw, 8px);
+    line-height: 1.09;
+    text-align: left;
+    white-space: pre;
+    overflow: hidden;
+    text-shadow:
+        0 0 3px rgba(255, 170, 34, 0.45),
+        0 0 8px rgba(255, 170, 34, 0.2);
+}
+
 /* ===== Headings ===== */
 h1, h2, h3, h4, h5, h6 {
     color: rgb(255, 170, 34);
